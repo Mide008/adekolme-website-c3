@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { services, steps } from '../data/site';
+---
+<Base title="Services" description="Access control, fire detection and suppression, façade and cladding, and maintenance. Adekolme designs, installs and maintains the systems buildings depend on.">
+<section class="ph-h"><div class="w"><span class="k">Services</span><h1 data-r>Four disciplines. One accountable team.</h1><p data-r data-d="0.1">We design, install and maintain the systems that keep a building safe, secure and presentable.</p></div></section>
+{services.map((s, i) => (
+<section class={'sec ' + (i % 2 ? 'alt' : '')} id={s.id} style="padding-block:clamp(56px,8vw,100px)"><div class="w grid g2" style="gap:clamp(24px,5vw,70px);align-items:start">
+  <div data-r><span class="k">{s.n}</span><h2 style="margin:14px 0 18px;font-size:clamp(30px,4.4vw,54px)">{s.title}</h2><p class="mu">{s.body}</p></div>
+  <div data-r data-d="0.12"><ul class="ul card tilt" style="padding:28px">{s.items.map((x) => <li>{x}</li>)}</ul></div>
+</div></section>))}
+<section class="sec"><div class="w"><div class="c mx" data-r style="margin-bottom:50px"><span class="k">How we work</span><h2 style="margin-top:14px">Start with the requirement.</h2></div>
+<div class="steps">{steps.map((s, i) => <div data-r data-d={i * 0.07}><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div></div></section>
+<Cta title="Tell us what the building needs." />
+</Base>

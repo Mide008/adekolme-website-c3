@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, enc } from '../data/site';
+---
+<Base title="Contact" description="Contact Adekolme Nigeria Limited by phone or email. Office at HFP Eastline Complex, Lekki Epe Expressway, Ajah, Lagos.">
+<section class="ph-h"><div class="w"><span class="k">Contact</span><h1 data-r>Call us. Email us. Visit us.</h1><p data-r data-d="0.1">We reply on business days. Tell us about your site and what it needs.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="w grid g2">
+  <div class="card tilt" data-r><span class="k">Phone</span><a class="big" style="margin:18px 0 12px" href={'tel:' + site.tel}>{site.phone}</a><div class="row"><a class="btn p sm" href={'tel:' + site.tel}>Call now</a><button class="cp" data-copy={site.phone}>Copy number</button></div></div>
+  <div class="card tilt" data-r data-d="0.08"><span class="k">Email</span>
+    {site.emails.map((m) => <div class="row" style="margin-top:18px;justify-content:space-between"><a class="big" style="font-size:clamp(20px,2.4vw,30px);margin:0" href={'mailto:' + m} set:html={enc(m)} /><button class="cp" data-copy={m}>Copy</button></div>)}</div>
+  <div class="card tilt" data-r data-d="0.12"><span class="k">Office</span><p style="font-size:19px;margin:18px 0 16px">{site.address}</p><a class="btn g sm" href={site.maps} target="_blank" rel="noopener">Open in Google Maps</a></div>
+  <div class="card tilt" data-r data-d="0.16"><span class="k">Hours</span><p style="font-size:26px;font-weight:700;margin:18px 0 8px;font-family:'Bricolage Grotesque Variable'">{site.hours}</p><p class="mu">Outside these hours, leave a message by email and we will respond on the next business day.</p></div>
+</div></section>
+</Base>

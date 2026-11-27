@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Cta from '../components/Cta.astro';
+import { products, cats } from '../data/site';
+---
+<Base title="Products" description="The Yebotech range supplied by Adekolme in Nigeria: smart keys, camlocks, cylinders, padlocks, activation units, sync stations and apps.">
+<section class="ph-h"><div class="w"><span class="k">Yebotech range</span><h1 data-r>Smart locking, supplied and supported.</h1><p data-r data-d="0.1">Adekolme is the authorised representative of Yebotech Smart Living Solutions in Nigeria. Tap any product for details.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="w">
+  <div class="chips" role="group" aria-label="Filter products">{cats.map((c, i) => <button class="chip" data-f={c[0]} aria-pressed={i === 0}>{c[1]}</button>)}</div>
+  <div class="grid g4">{products.map((p, i) => <ProductCard p={p} d={(i % 4) * 0.06} />)}</div>
+  <p class="mu c" style="margin-top:40px;font-size:14px">Specifications are the manufacturer's. Lead times apply. Contact us for availability and trading terms.</p>
+</div></section>
+<Cta title="Need help choosing?" />
+</Base>

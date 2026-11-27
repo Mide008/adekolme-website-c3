@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy Notice" description="How Adekolme Nigeria Limited handles personal information on this website.">
+<section class="ph-h"><div class="w"><span class="k">Legal</span><h1>Privacy notice</h1><p>Last updated {site.updated}</p></div></section>
+<div class="w doc">
+<h2>The short version</h2><p>This website does not collect personal information. It has no forms, no accounts, no advertising trackers and no analytics cookies.</p>
+<h2>What is stored on your device</h2><p>If you switch between light and dark mode, your choice is saved in your browser so the site remembers it. It stays on your device and is never sent to us.</p>
+<h2>When you contact us</h2><p>If you call or email us, we receive the details you choose to share, such as your name, number, email address and message. We use them only to respond to you, to prepare quotations and to deliver services you request. We keep them for as long as needed for that purpose and any legal or accounting requirement.</p>
+<h2>Hosting and technical data</h2><p>Our hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability. We do not use them to identify visitors.</p>
+<h2>Third parties</h2><p>The map link opens Google Maps, and telephone and email links open apps on your device. Those services have their own privacy practices.</p>
+<h2>Your rights</h2><p>Under the Nigeria Data Protection Act 2023 you may ask what personal information we hold about you, ask us to correct or delete it, and object to its use. Write to <a href={'mailto:' + site.emails[1]}>{site.emails[1]}</a>.</p>
+<h2>Changes</h2><p>If we add forms or analytics in future, we will update this notice first.</p>
+</div></Base>

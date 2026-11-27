@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Cta from '../components/Cta.astro';
+import Arrow from '../components/Arrow.astro';
+import { hero, services, sectors, products, faq } from '../data/site';
+const fins = Array.from({ length: 13 }, (_, i) => ({ i, h: 150 + Math.round(Math.sin((i / 12) * Math.PI) * 210) }));
+const mq = [...sectors.map((s) => s.title), 'Access control', 'Fire safety', 'Façade and cladding', 'Maintenance'];
+---
+<Base title="Adekolme" description="Adekolme designs, installs and maintains access control, fire safety, façade and cladding systems for banks, telecoms, oil and gas, facilities and logistics in Nigeria.">
+<section class="hero"><div class="w hg">
+  <div>
+    <span class="k">{hero.eyebrow}</span>
+    <h1>{hero.lines.map((l, i) => <span class="l"><span style={`--i:${i}`}>{l}</span></span>)}</h1>
+    <p class="sub">{hero.sub}</p>
+    <div class="cta"><a class="btn p mag" href="/projects">See our work <Arrow /></a><button class="btn g mag" data-open="contact">Contact us</button></div>
+    <p class="proof">{hero.proof}</p>
+  </div>
+  <div aria-hidden="true">
+    <div class="crown"><div class="stage"><div class="spin">{fins.map((f) => <i style={`--i:${f.i};--h:${f.h}px`}></i>)}</div><div class="base"></div></div></div>
+    <p class="cap">Illustration: layered crown cladding</p>
+  </div>
+</div></section>
+
+<div class="w"><div class="stats" data-r>
+  <div><b><span data-count="30">0</span>+</b><span>Yebotech products supplied</span></div>
+  <div><b><span data-count="4">0</span></b><span>Service areas</span></div>
+  <div><b><span data-count="6">0</span></b><span>Sectors served</span></div>
+</div></div>
+<div class="mq" aria-hidden="true"><div>{[...mq, ...mq].map((m) => <span>{m}</span>)}</div></div>
+
+<section class="sec"><div class="w">
+  <div class="head" data-r><div><span class="k">What we do</span><h2>Four ways we keep buildings working.</h2></div><a class="more" href="/services">All services <Arrow /></a></div>
+  <div class="grid g2">{services.map((s, i) => <a class="card tilt" href={'/services#' + s.id} data-r data-d={i * 0.08}><span class="n">{s.n}</span><h3>{s.title}</h3><p>{s.short}</p><span class="more">Learn more <Arrow /></span></a>)}</div>
+</div></section>
+
+<section class="sec alt"><div class="w spot">
+  <div data-r><span class="k">Featured project</span><h2>Zenith Bank headquarters.</h2>
+    <p class="mu" style="max-width:48ch;margin-bottom:24px">Awarded to Adekolme and carried from design through installation. The full story, with photography, is being prepared with client approval.</p>
+    <a class="btn p" href="/projects/zenith">View the project <Arrow /></a></div>
+  <div class="ph tilt" data-r data-d="0.1"><div><b>Project photography</b>Zenith Bank headquarters, to be supplied</div></div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <div class="head" data-r><div><span class="k">Yebotech smart locking</span><h2>Keys that remember everything.</h2></div><a class="more" href="/products">Full range <Arrow /></a></div>
+  <div class="strip">{products.filter((p) => ['key-gen2','pad-80','puck','sync-station','activation-plug','cyl-double','submariner','key-switch'].includes(p.id)).map((p, i) => <ProductCard p={p} d={i * 0.05} />)}</div>
+</div></section>
+
+<section class="sec alt"><div class="w">
+  <div class="head" data-r><div><span class="k">Who we serve</span><h2>Built for the sectors that cannot stop.</h2></div><a class="more" href="/sectors">All sectors <Arrow /></a></div>
+  <div class="grid g3">{sectors.map((s, i) => <a class="sect" href={'/sectors#' + s.id} data-r data-d={(i % 3) * 0.08}><h3>{s.title}</h3><p>{s.need}</p></a>)}</div>
+</div></section>
+
+<section class="sec"><div class="w" style="max-width:860px">
+  <div class="c" data-r style="margin-bottom:40px"><span class="k">Questions</span><h2 style="margin-top:14px">Quick answers.</h2></div>
+  {faq.map((f) => <details data-r><summary>{f[0]}</summary><p>{f[1]}</p></details>)}
+</div></section>
+<Cta />
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { steps } from '../data/site';
+const values = [['Integrity', 'Transparent dealings and accountability on every project.'], ['Technical relevance', 'Solutions that fit the real requirement, not the easiest sale.'], ['Reliability', 'Quality execution and dependable support after handover.'], ['Partnership', 'Working with clients, manufacturers and specialists as one team.']];
+---
+<Base title="About" description="Adekolme Nigeria Limited is a Nigerian engineering and technology solutions company and the authorised representative of Yebotech in Nigeria.">
+<section class="ph-h"><div class="w"><span class="k">About</span><h1 data-r>We start with the operation, not the product.</h1><p data-r data-d="0.1">Adekolme Nigeria Limited is a Nigerian engineering and technology solutions company working across security, fire safety, façade and building maintenance.</p></div></section>
+<section class="sec" style="padding-top:20px"><div class="w grid g2" style="gap:clamp(24px,5vw,70px)">
+  <div data-r><span class="k">The company</span><h2 style="font-size:clamp(28px,3.8vw,48px);margin:14px 0 18px">Technology, infrastructure and the people who run them.</h2></div>
+  <div data-r data-d="0.1" class="mu"><p>We help organisations protect critical assets, improve operational efficiency and strengthen accountability. As the authorised representative of Yebotech Smart Living Solutions in Nigeria, we provide system design, supply, installation, commissioning, training and after sales support.</p><p style="margin-top:16px">Our delivery combines in house project management with specialist technical professionals, implementation partners and technology providers, assembled around each project's needs.</p></div>
+</div></section>
+<section class="sec alt"><div class="w"><div class="c mx" data-r style="margin-bottom:50px"><span class="k">Our approach</span><h2 style="margin-top:14px">Five steps, every project.</h2></div><div class="steps">{steps.map((s, i) => <div data-r data-d={i * 0.07}><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div></div></section>
+<section class="sec"><div class="w"><div class="c mx" data-r style="margin-bottom:50px"><span class="k">Values</span><h2 style="margin-top:14px">How we behave.</h2></div>
+<div class="grid g4">{values.map((v, i) => <div class="card tilt" data-r data-d={i * 0.08}><h3 style="margin:0 0 12px">{v[0]}</h3><p>{v[1]}</p></div>)}</div></div></section>
+<Cta title="Let's talk about your site." />
+</Base>

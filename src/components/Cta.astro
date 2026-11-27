@@ -1,0 +1,10 @@
+---
+import { site, enc } from '../data/site';
+const { title = 'Have a building that needs to work harder?' } = Astro.props;
+---
+<section class="sec"><div class="w"><div class="band" data-r>
+  <span class="k">Talk to us</span><h2 style="margin-top:14px">{title}</h2>
+  <a class="big" href={'tel:' + site.tel}>{site.phone}</a>
+  <a class="big" style="font-size:clamp(20px,3vw,34px);margin-top:0" href={'mailto:' + site.emails[0]} set:html={enc(site.emails[0])} />
+  <div class="row" style="margin-top:26px"><button class="btn p mag" data-open="contact">All contact details</button><span style="opacity:.7;font-size:14px">{site.hours}</span></div>
+</div></div></section>

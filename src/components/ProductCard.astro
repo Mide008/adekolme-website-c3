@@ -1,0 +1,8 @@
+---
+import { site } from '../data/site';
+const { p, d = 0 } = Astro.props;
+---
+<button class="pc" data-r data-d={d} data-cat={p.cat} data-p={p.id} data-name={p.name} data-code={p.code} data-desc={p.desc} data-f={JSON.stringify(p.feats)} data-tel={site.tel} data-mail="sales" aria-label={'View ' + p.name}>
+  <span class="im"><img src={'/p/' + p.id + '.webp'} alt={p.name} loading="lazy" width="320" height="320" /></span>
+  <span class="tx"><small>{p.code}</small><h3>{p.name}</h3></span>
+</button>
