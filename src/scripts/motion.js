@@ -1,4 +1,4 @@
-﻿const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
 const root = document.documentElement, nav = $('#nav'), bar = $('#bar');
 
@@ -65,10 +65,12 @@ $$('[data-open]').forEach((b) => b.addEventListener('click', () => { nav.classLi
 const pm = $('#pm');
 $$('[data-p]').forEach((c) => c.addEventListener('click', () => {
   const d = c.dataset, f = JSON.parse(d.f);
-  $('#pm-img').src = '/p/' + d.p + '.webp'; $('#pm-img').alt = d.name; $('#pm-name').textContent = d.name; $('#pm-code').textContent = 'Code ' + d.code;
-  $('#pm-desc').textContent = d.desc; $('#pm-f').innerHTML = f.map((x) => `<li>${x}</li>`).join('');
+  const has = d.img !== '0'; $('#pm-im').classList.toggle('noimg', !has);
+  if (has) { $('#pm-img').src = '/p/' + d.p + '.webp'; $('#pm-img').alt = d.name; }
+  $('#pm-name').textContent = d.name; $('#pm-code').textContent = d.code ? 'Code ' + d.code : d.catl;
+  $('#pm-desc').textContent = d.desc; $('#pm-f').innerHTML = f.map((x) => '<li></li>').join('');
   $$('#pm-f li').forEach((li, i) => { li.textContent = f[i]; });
-  $('#pm-tel').href = 'tel:' + d.tel; $('#pm-mail').href = 'mailto:' + d.mail + '@adekolme.com?subject=' + encodeURIComponent('Enquiry: ' + d.name + ' (' + d.code + ')');
+  $('#pm-tel').href = 'tel:' + d.tel; $('#pm-mail').href = 'mailto:' + d.mail + '@adekolme.com?subject=' + encodeURIComponent('Enquiry: ' + d.name + (d.code ? ' (' + d.code + ')' : ''));
   open(pm);
 }));
 

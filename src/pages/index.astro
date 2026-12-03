@@ -25,7 +25,7 @@ const mq = [...sectors.map((s) => s.title), 'Access control', 'Fire safety', 'Fa
 <div class="w"><div class="stats" data-r>
   <div><b><span data-count="30">0</span>+</b><span>Yebotech products supplied</span></div>
   <div><b><span data-count="4">0</span></b><span>Service areas</span></div>
-  <div><b><span data-count="6">0</span></b><span>Sectors served</span></div>
+  <div><b><span data-count={sectors.length}>0</span></b><span>Sectors served</span></div>
 </div></div>
 <div class="mq" aria-hidden="true"><div>{[...mq, ...mq].map((m) => <span>{m}</span>)}</div></div>
 
@@ -48,7 +48,7 @@ const mq = [...sectors.map((s) => s.title), 'Access control', 'Fire safety', 'Fa
 
 <section class="sec alt"><div class="w">
   <div class="head" data-r><div><span class="k">Who we serve</span><h2>Built for the sectors that cannot stop.</h2></div><a class="more" href="/sectors">All sectors <Arrow /></a></div>
-  <div class="grid g3">{sectors.map((s, i) => <a class="sect" href={'/sectors#' + s.id} data-r data-d={(i % 3) * 0.08}><h3>{s.title}</h3><p>{s.need}</p></a>)}</div>
+  <div class="grid g3">{sectors.map((s, i) => <a class="sect" href={'/sectors#' + s.id} data-r data-d={(i % 3) * 0.08} style={i === sectors.length - 1 && sectors.length % 3 === 1 ? 'grid-column:1/-1' : undefined}><h3>{s.title}</h3><p>{s.need}</p></a>)}</div>
 </div></section>
 
 <section class="sec"><div class="w" style="max-width:860px">

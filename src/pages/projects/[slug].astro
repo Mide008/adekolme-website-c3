@@ -1,14 +1,14 @@
-﻿---
+---
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import Arrow from '../../components/Arrow.astro';
 import { projects } from '../../data/site';
 export function getStaticPaths() { return projects.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
-const next = projects.find((x) => x.slug !== p.slug) ?? projects[0];
+const next = projects.find((x) => x.slug !== p.slug);
 ---
 <Base title={p.title} description={p.summary}>
-<section class="ph-h"><div class="w"><span class="k">{p.pillar} Â· {p.place}</span><h1 data-r>{p.title}</h1><p data-r data-d="0.1">{p.summary}</p></div></section>
+<section class="ph-h"><div class="w"><span class="k">{p.pillar} · {p.place}</span><h1 data-r>{p.title}</h1><p data-r data-d="0.1">{p.summary}</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="w">
   <div class="ph tilt" data-r style="aspect-ratio:21/9"><div><b>Hero photography</b>Supplied by Adekolme, published with client approval</div></div>
   <div class="grid g2" style="margin-top:60px;gap:clamp(24px,5vw,70px)">
@@ -21,4 +21,3 @@ const next = projects.find((x) => x.slug !== p.slug) ?? projects[0];
 </div></section>
 <Cta />
 </Base>
-

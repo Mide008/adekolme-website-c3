@@ -114,3 +114,6 @@ dialog[open] .pn{animation:pop .45s var(--ease) both}@keyframes pop{from{opacity
 .hero h1{font-size:clamp(42px,6.8vw,96px)}.hero h1 .l{white-space:nowrap}
 @media(max-width:900px){.stage{scale:.6}.crown{height:330px}}
 .pn .im{overflow:hidden}
+
+.ph{width:38%;height:38%;color:var(--mu);opacity:.5}.pc .im .ph{padding:0}
+.pn .im.noimg img{display:none}.pn .im:not(.noimg) .ph{display:none}.pn .im.noimg{min-height:260px}

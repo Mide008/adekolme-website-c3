@@ -1,4 +1,4 @@
-﻿export const enc = (s: string) => [...s].map((c) => '&#' + c.charCodeAt(0) + ';').join('');
+export const enc = (s: string) => [...s].map((c) => '&#' + c.charCodeAt(0) + ';').join('');
 
 export const site = {
   name: 'Adekolme Nigeria Limited',
@@ -35,9 +35,9 @@ export const services = [
   { id: 'fire', n: '02', title: 'Fire detection and suppression', short: 'Detection, alarm and suppression that protect people first and property second.',
     body: 'Fire safety is installed as a system: detect early, alert clearly, suppress where required. We plan, install, test and maintain it so it works on the day it is needed.',
     items: ['Fire detection and alarm systems', 'Notification, call points and sounders', 'Fire suppression systems', 'Testing and commissioning', 'Scheduled maintenance'] },
-  { id: 'build', n: '03', title: 'FaÃ§ade, cladding and branding', short: 'Tower cladding and corporate identity installed at height, built to last.',
-    body: 'Adekolme designs and installs exterior cladding and faÃ§ade works, including tower top structures that carry a corporate identity, with trained teams working at height.',
-    items: ['Tower and crown cladding', 'Building envelope and faÃ§ade', 'Corporate branding on structures', 'High rise installation', 'Work at height execution'] },
+  { id: 'build', n: '03', title: 'Façade, cladding and branding', short: 'Tower cladding and corporate identity installed at height, built to last.',
+    body: 'Adekolme designs and installs exterior cladding and façade works, including tower top structures that carry a corporate identity, with trained teams working at height.',
+    items: ['Tower and crown cladding', 'Building envelope and façade', 'Corporate branding on structures', 'High rise installation', 'Work at height execution'] },
   { id: 'maintain', n: '04', title: 'Maintenance and technical support', short: 'The work that keeps every system performing after handover.',
     body: 'Installation is the beginning. We maintain what we build and support what we install, so buildings stay safe, secure and presentable.',
     items: ['Building and exterior maintenance', 'Inspection and servicing', 'Technical assistance', 'Upgrades and replacements', 'Lifecycle support'] }
@@ -53,10 +53,11 @@ export const steps = [
 
 export const sectors = [
   { id: 'telecoms', title: 'Telecoms', need: 'Remote sites and towers need access you can audit and structures that last.', give: ['Smart locking with audit trails', 'Offline key activation for site visits', 'Maintenance and technical support'] },
-  { id: 'banking', title: 'Banking and finance', need: 'Headquarters and branches need controlled access, fire safety and a faÃ§ade that represents the brand.', give: ['Access control and key management', 'Fire detection and suppression', 'FaÃ§ade, cladding and branding'] },
+  { id: 'banking', title: 'Banking and finance', need: 'Headquarters and branches need controlled access, fire safety and a façade that represents the brand.', give: ['Access control and key management', 'Fire detection and suppression', 'Façade, cladding and branding'] },
   { id: 'energy', title: 'Oil and gas', need: 'Demanding sites need controlled entry, early fire detection and dependable support.', give: ['Rugged smart padlocks and locks', 'Fire detection and suppression', 'Inspection and servicing'] },
   { id: 'facilities', title: 'Facility management', need: 'Managers need fewer contractors, clear records and systems that keep working.', give: ['Access control with audit trails', 'Fire systems and maintenance', 'Building and exterior maintenance'] },
-  { id: 'retail', title: 'Retail stores', need: 'Stores need secure storage, safe premises and a recognisable exterior.', give: ['Cabinet, drawer and cam locks', 'Fire detection and alarm', 'Branding and faÃ§ade work'] },
+  { id: 'retail', title: 'Retail stores', need: 'Stores need secure storage, safe premises and a recognisable exterior.', give: ['Cabinet, drawer and cam locks', 'Fire detection and alarm', 'Branding and façade work'] },
+  { id: 'data-centres', title: 'Data centres', need: 'Server halls, cages and racks need strict, auditable access and fire protection that responds before equipment is lost.', give: ['Smart locks with audit trails for cages, racks and server rooms', 'Fire detection and suppression', 'Inspection, servicing and technical support'] },
   { id: 'logistics', title: 'Logistics', need: 'Fleets, depots and drop off points need key control without constant connectivity.', give: ['Offline key activation at drop offs', 'Smart padlocks for gates and containers', 'Patrol and checkpoint verification'] }
 ];
 
@@ -70,8 +71,8 @@ export const projects = [
 ];
 
 export const faq = [
-  ['What does Adekolme do?', 'We design, install and maintain access control, fire safety, faÃ§ade and cladding systems, and the technical support that keeps them working.'],
-  ['Who do you work with?', 'Banks, telecoms, oil and gas operators, facility managers, retail businesses and logistics companies.'],
+  ['What does Adekolme do?', 'We design, install and maintain access control, fire safety, façade and cladding systems, and the technical support that keeps them working.'],
+  ['Who do you work with?', 'Banks, telecoms, oil and gas operators, data centres, facility managers, retail businesses and logistics companies.'],
   ['Do you only supply products?', 'No. We provide system design, supply, installation, commissioning, training and after sales support.'],
   ['Which Yebotech products can you supply?', 'Smart keys, locks, padlocks, cylinders, activation and checkpoint units, sync stations and apps. See the products page.'],
   ['How do I request a quote?', 'Call or email us with a short description of your site and needs. We reply on business days.'],
@@ -79,8 +80,8 @@ export const faq = [
 ];
 
 const pad = ['Key powered, no batteries', 'IP67 rated stainless steel core', 'Titalium alloy body, double bolted hardened steel shackle', 'One year warranty'];
-export const cats = [['all', 'All'], ['keys', 'Keys and plugs'], ['cam', 'Camlocks'], ['cyl', 'Cylinders'], ['pad', 'Padlocks'], ['act', 'Activation'], ['sync', 'Sync and apps']];
-export const products = ([
+export const cats = [['all', 'All'], ['keys', 'Keys and plugs'], ['cam', 'Camlocks'], ['cyl', 'Cylinders'], ['pad', 'Padlocks'], ['act', 'Activation'], ['sync', 'Sync and apps'], ['bespoke', 'Bespoke'], ['support', 'Support and training']];
+export const products = [
   ['key-gen15', 'Gen 1.5 Smart Key (NFC)', 'YK16-KEYB-04', 'keys', 'A durable NFC smart key for high security access control in commercial and industrial settings, compatible with multiple Yebotech locking systems.', ['NFC', 'Commercial and industrial use']],
   ['key-gen2', 'Gen 2 Smart Key (Bluetooth)', 'YK20-KEYB-01', 'keys', 'The latest generation key, built for residential and commercial use with strong wear resistance and seamless integration with Yebotech locks.', ['Bluetooth', 'Background sync with the app']],
   ['plug-ss', 'Electronic Plug, Stainless Steel', 'YK16-SSPLUG-01', 'keys', 'A stainless steel electronic plug for offices, secure storage and specialised installations, with minimal maintenance.', ['Stainless steel', 'Low maintenance']],
@@ -106,5 +107,13 @@ export const products = ([
   ['patrol', 'Verification and Patrol Checkpoint Unit', 'YT15-CHP-02', 'act', 'Offline verification of authorised access, key activation and patrol checkpoint tracking, with no network needed.', ['Works offline', 'Patrol tracking']],
   ['key-switch', 'Electronic Key Switch', 'YT20-ESTRIKE-01', 'act', 'A programmable, tamper resistant device that activates circuits or machinery with Yebotech keys, with audit trails and time based access through YeboManager.', ['Audit trails', 'Time based access']],
   ['app', 'YeboMobile App (iOS and Android)', 'YL20-APP-01', 'sync', 'Key sync and activation on a phone. Gen 2 Bluetooth keys can sync in the background. Full management needs a YeboManager account.', ['iOS and Android', 'Background sync']],
-  ['sync-station', 'Multi-Function Sync Station', 'YSS-GSMI-01', 'sync', 'Retrieves access logs and audit trails from a key and updates it with new permissions, over USB, GSM or Bluetooth, offline or remotely.', ['USB, GSM or Bluetooth', 'Offline or remote updates']]
-] as [string, string, string, string, string, string[]][]).map(([id, name, code, cat, desc, feats]) => ({ id, name, code, cat, desc, feats }));
+  ['sync-station', 'Multi-Function Sync Station', 'YSS-GSMI-01', 'sync', 'Retrieves access logs and audit trails from a key and updates it with new permissions, over USB, GSM or Bluetooth, offline or remotely.', ['USB, GSM or Bluetooth', 'Offline or remote updates']],
+  ['pad-45-black', '45 mm HQ Smart Padlock, 8 mm Shackle (Black)', 'YL20-PDL-03', 'pad', 'A black 45 mm padlock that balances security, durability and a modern look. The Titalium aluminium alloy body is much lighter than brass, and the 8 mm hardened steel shackle resists cutting and forced entry. Suited to gates, lockers, storage units and outdoor equipment.', ['Titalium aluminium alloy body', '8 mm hardened steel shackle', 'Corrosion resistant black finish']],
+  ['display-lock', 'Cellphone Display Lock', '', 'bespoke', 'A tamper resistant lock for displaying cellphones and handheld devices securely in retail stores, so customers can see the device and staff stay in control of it.', ['Tamper resistant', 'Retail device display']],
+  ['key-safe', 'Secure Key Storage Cylinder, 50 mm', 'YL16-KEYSAFE-01', 'bespoke', 'A compact, secure way to store and manage keys. It protects keys from unauthorised access, lets authorised staff retrieve them quickly and reduces the risk of lost or misplaced keys. Built for businesses, security teams and industrial sites.', ['50 mm design', 'Controlled key retrieval']],
+  ['strike', 'Electronic Strike Lock', '', 'bespoke', 'An access control lock for remote and secure entry management. It works with electronic access systems to control entry through doors and gates, with keyless entry and remote activation. Suited to offices, apartments and secure facilities.', ['Keyless entry', 'Remote activation']],
+  ['svc-100', 'Service and Maintenance Package', 'SVC-100', 'support', 'Routine inspections, software updates, troubleshooting and minor repairs for your access control systems, to cut downtime and prevent security risks. Quoted on request.', ['Routine inspections', 'Software updates', 'Troubleshooting and minor repairs']],
+  ['setup-site', 'On site Setup and Training', '', 'support', 'Our team sets up your system at your site and trains your people to run it. Quoted on request.', ['On site setup', 'User training']],
+  ['setup-virtual', 'Virtual Setup', '', 'support', 'Remote setup assistance for security and access control systems when a site visit is not needed. Quoted on request.', ['Remote setup', 'Configuration help']],
+  ['train-virtual', 'Virtual Training and Support', '', 'support', 'Remote troubleshooting, configuration and technical support for your team. Quoted on request.', ['Remote training', 'Troubleshooting']]
+].map(([id, name, code, cat, desc, feats]) => ({ id, name, code, cat, desc, feats }));

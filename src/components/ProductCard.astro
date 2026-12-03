@@ -1,8 +1,13 @@
 ---
-import { site } from '../data/site';
+import fs from 'node:fs';
+import path from 'node:path';
+import { site, cats } from '../data/site';
 const { p, d = 0 } = Astro.props;
+// Photos live in public/p. A product without a photo yet gets a clean tile instead of a broken image.
+const has = fs.existsSync(path.join(process.cwd(), 'public', 'p', `${p.id}.webp`));
+const catl = (cats.find((c) => c[0] === p.cat) || [])[1] || '';
 ---
-<button class="pc" data-r data-d={d} data-cat={p.cat} data-p={p.id} data-name={p.name} data-code={p.code} data-desc={p.desc} data-f={JSON.stringify(p.feats)} data-tel={site.tel} data-mail="sales" aria-label={'View ' + p.name}>
-  <span class="im"><img src={'/p/' + p.id + '.webp'} alt={p.name} loading="lazy" width="320" height="320" /></span>
-  <span class="tx"><small>{p.code}</small><h3>{p.name}</h3></span>
+<button class="pc" data-r data-d={d} data-cat={p.cat} data-p={p.id} data-img={has ? '1' : '0'} data-name={p.name} data-code={p.code} data-catl={catl} data-desc={p.desc} data-f={JSON.stringify(p.feats)} data-tel={site.tel} data-mail="sales" aria-label={'View ' + p.name}>
+  <span class="im">{has ? <img src={'/p/' + p.id + '.webp'} alt={p.name} loading="lazy" width="320" height="320" /> : <svg class="ph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="21" width="30" height="21" rx="5"/><path d="M16 21v-6a8 8 0 0116 0v6"/><circle cx="24" cy="31" r="3"/><path d="M24 34v3"/></svg>}</span>
+  <span class="tx"><small>{p.code || catl}</small><h3>{p.name}</h3></span>
 </button>

@@ -4,10 +4,10 @@ import Cta from '../components/Cta.astro';
 import Arrow from '../components/Arrow.astro';
 import { sectors } from '../data/site';
 ---
-<Base title="Sectors" description="Adekolme serves telecoms, banking, oil and gas, facility management, retail and logistics with access control, fire safety, façade and maintenance.">
-<section class="ph-h"><div class="w"><span class="k">Sectors</span><h1 data-r>Where reliability is not optional.</h1><p data-r data-d="0.1">Six sectors, one approach: understand the operation first, then fit the right systems around it.</p></div></section>
+<Base title="Sectors" description="Adekolme serves telecoms, banking, oil and gas, data centres, facility management, retail and logistics with access control, fire safety, façade and maintenance.">
+<section class="ph-h"><div class="w"><span class="k">Sectors</span><h1 data-r>Where reliability is not optional.</h1><p data-r data-d="0.1">Seven sectors, one approach: understand the operation first, then fit the right systems around it.</p></div></section>
 <section class="sec" style="padding-top:20px"><div class="w grid g2">{sectors.map((s, i) => (
-  <article class="sect tilt" id={s.id} data-r data-d={(i % 2) * 0.1} style="padding:34px"><h3 style="font-size:clamp(26px,3vw,38px)">{s.title}</h3><p style="font-size:17px">{s.need}</p><ul class="ul" style="margin-top:18px">{s.give.map((g) => <li>{g}</li>)}</ul><a class="more" href="/services">Our services <Arrow /></a></article>))}
+  <article class="sect tilt" id={s.id} data-r data-d={(i % 2) * 0.1} style={'padding:34px' + (i === sectors.length - 1 && sectors.length % 2 ? ';grid-column:1/-1' : '')}><h3 style="font-size:clamp(26px,3vw,38px)">{s.title}</h3><p style="font-size:17px">{s.need}</p><ul class="ul" style="margin-top:18px">{s.give.map((g) => <li>{g}</li>)}</ul><a class="more" href="/services">Our services <Arrow /></a></article>))}
 </div></section>
 <Cta title="Which sector are you in?" />
 </Base>
