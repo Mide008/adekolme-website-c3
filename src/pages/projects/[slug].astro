@@ -1,23 +1,24 @@
----
+﻿---
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import Arrow from '../../components/Arrow.astro';
-import { projects } from '../../data/site';
+import { shownProjects as projects } from '../../data/site';
 export function getStaticPaths() { return projects.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
 const next = projects.find((x) => x.slug !== p.slug);
 ---
 <Base title={p.title} description={p.summary}>
-<section class="ph-h"><div class="w"><span class="k">{p.pillar} · {p.place}</span><h1 data-r>{p.title}</h1><p data-r data-d="0.1">{p.summary}</p></div></section>
+<section class="ph-h"><div class="w"><span class="k">{p.pillar} Â· {p.place}</span><h1 data-r>{p.title}</h1><p data-r data-d="0.1">{p.summary}</p></div></section>
 <section class="sec" style="padding-top:10px"><div class="w">
-  <div class="ph tilt" data-r style="aspect-ratio:21/9"><div><b>Hero photography</b>Supplied by Adekolme, published with client approval</div></div>
+  <img class="pimg" data-r src={p.photo} alt={p.title + ', seen from above'} width="1280" height="720" />
   <div class="grid g2" style="margin-top:60px;gap:clamp(24px,5vw,70px)">
-    <div data-r><span class="k">At a glance</span><div class="kv" style="margin-top:18px">{p.facts.map((f) => <div><span>{f[0]}</span><b>{f[1]}</b></div>)}</div></div>
+    <div data-r><span class="k">At a glance</span><div class="kv" style="margin-top:18px">{p.facts.map((f: string[]) => <div><span>{f[0]}</span><b>{f[1]}</b></div>)}</div></div>
     <div data-r data-d="0.1"><span class="k">The story</span><h2 style="font-size:clamp(28px,3.6vw,44px);margin:14px 0 16px">What Adekolme did.</h2>
-      <p class="mu">{p.service} was carried out by Adekolme from start to finish. The full account (the challenge, the approach, the execution and the result) will appear here once photography and client approval are in place.</p></div>
+      <p class="mu">The crown of the Zenith Bank headquarters is a steel tower dressed in tiers of curved cladding panels, topped with the bank's branded Z. Adekolme designed it and installed it, with teams working at height on the rooftop frame.</p></div>
   </div>
-  <div class="grid g3" style="margin-top:60px">{['Before','During','Completed'].map((t, i) => <div class="ph" data-r data-d={i * 0.08}><div><b>{t}</b>Photo to be supplied</div></div>)}</div>
-  <p class="c" style="margin-top:50px"><a class="more" href={'/projects/' + next.slug}>Next project: {next.title} <Arrow /></a></p>
+  <div class="film" data-r style="margin-top:60px"><img src={p.poster} alt="Aerial view of the tower at dusk" width="854" height="480" loading="lazy" /><button class="fp" type="button" data-film={p.film} aria-label="Play the film"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></i><span>Watch the film</span></button></div>
+  <div class="grid g3" style="margin-top:40px">{(p.gallery ?? []).map((g: string[], i: number) => <figure class="shot" data-r data-d={i * 0.08}><img src={g[0]} alt={g[1]} width="900" height="1200" loading="lazy" /><figcaption>{g[1]}</figcaption></figure>)}</div>
+  {next && <p class="c" style="margin-top:50px"><a class="more" href={'/projects/' + next.slug}>Next project: {next.title} <Arrow /></a></p>}
 </div></section>
 <Cta />
 </Base>

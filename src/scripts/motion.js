@@ -1,4 +1,4 @@
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+﻿const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer: fine)').matches;
 const root = document.documentElement, nav = $('#nav'), bar = $('#bar');
 
@@ -54,6 +54,14 @@ if (fine && !rm) {
   });
 }
 
+// Film player: the video loads only when someone presses play
+$$('[data-film]').forEach((b) => b.addEventListener('click', () => {
+  const v = document.createElement('video'); v.src = b.dataset.film; v.controls = true; v.autoplay = true; v.playsInline = true; v.setAttribute('aria-label', 'Zenith Bank headquarters film');
+  const box = b.parentElement; box.querySelector('img')?.remove(); b.remove(); box.append(v); v.play().catch(() => {});
+}));
+const hv = $('.hm video');
+if (hv) { if (rm) { hv.removeAttribute('autoplay'); hv.pause(); } else { hv.play().catch(() => {}); } }
+
 const open = (d) => { d.showModal(); document.body.style.overflow = 'hidden'; };
 $$('dialog').forEach((d) => {
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
@@ -68,7 +76,7 @@ $$('[data-p]').forEach((c) => c.addEventListener('click', () => {
   const has = d.img !== '0'; $('#pm-im').classList.toggle('noimg', !has);
   if (has) { $('#pm-img').src = '/p/' + d.p + '.webp'; $('#pm-img').alt = d.name; }
   $('#pm-name').textContent = d.name; $('#pm-code').textContent = d.code ? 'Code ' + d.code : d.catl;
-  $('#pm-desc').textContent = d.desc; $('#pm-f').innerHTML = f.map((x) => '<li></li>').join('');
+  $('#pm-desc').textContent = d.desc; $('#pm-f').innerHTML = f.map((x) => `<li>${x}</li>`).join('');
   $$('#pm-f li').forEach((li, i) => { li.textContent = f[i]; });
   $('#pm-tel').href = 'tel:' + d.tel; $('#pm-mail').href = 'mailto:' + d.mail + '@adekolme.com?subject=' + encodeURIComponent('Enquiry: ' + d.name + (d.code ? ' (' + d.code + ')' : ''));
   open(pm);

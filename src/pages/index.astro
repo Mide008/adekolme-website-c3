@@ -1,13 +1,13 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Cta from '../components/Cta.astro';
 import Arrow from '../components/Arrow.astro';
-import { hero, services, sectors, products, faq } from '../data/site';
-const fins = Array.from({ length: 13 }, (_, i) => ({ i, h: 150 + Math.round(Math.sin((i / 12) * Math.PI) * 210) }));
-const mq = [...sectors.map((s) => s.title), 'Access control', 'Fire safety', 'Façade and cladding', 'Maintenance'];
+import { hero, services, sectors, shown as products, faq, projects } from '../data/site';
+const zen = projects[0] as any;
+const mq = [...sectors.map((s) => s.title), 'Access control', 'Fire safety', 'FaÃ§ade and cladding', 'Maintenance'];
 ---
-<Base title="Adekolme" description="Adekolme designs, installs and maintains access control, fire safety, façade and cladding systems for banks, telecoms, oil and gas, facilities and logistics in Nigeria.">
+<Base title="Adekolme" description="Adekolme designs, installs and maintains access control, fire safety, faÃ§ade and cladding systems for banks, telecoms, oil and gas, facilities and logistics in Nigeria.">
 <section class="hero"><div class="w hg">
   <div>
     <span class="k">{hero.eyebrow}</span>
@@ -16,14 +16,14 @@ const mq = [...sectors.map((s) => s.title), 'Access control', 'Fire safety', 'Fa
     <div class="cta"><a class="btn p mag" href="/projects">See our work <Arrow /></a><button class="btn g mag" data-open="contact">Contact us</button></div>
     <p class="proof">{hero.proof}</p>
   </div>
-  <div aria-hidden="true">
-    <div class="crown"><div class="stage"><div class="spin">{fins.map((f) => <i style={`--i:${f.i};--h:${f.h}px`}></i>)}</div><div class="base"></div></div></div>
-    <p class="cap">Illustration: layered crown cladding</p>
+  <div class="hm" data-r data-d="0.15">
+    <video muted playsinline autoplay preload="auto" poster="/x/zenith-hero.webp" aria-hidden="true" tabindex="-1"><source src="/x/zenith-loop.mp4" type="video/mp4" /></video>
+    <div class="cap2"><div><b>Zenith Bank headquarters, Lagos</b><span>Designed and installed by Adekolme</span></div><a class="btn p" href="/projects/zenith">Watch the project <Arrow /></a></div>
   </div>
 </div></section>
 
 <div class="w"><div class="stats" data-r>
-  <div><b><span data-count="30">0</span>+</b><span>Yebotech products supplied</span></div>
+  <div><b><span data-count={products.length}>0</span></b><span>Smart locking products</span></div>
   <div><b><span data-count="4">0</span></b><span>Service areas</span></div>
   <div><b><span data-count={sectors.length}>0</span></b><span>Sectors served</span></div>
 </div></div>
@@ -36,14 +36,17 @@ const mq = [...sectors.map((s) => s.title), 'Access control', 'Fire safety', 'Fa
 
 <section class="sec alt"><div class="w spot">
   <div data-r><span class="k">Featured project</span><h2>Zenith Bank headquarters.</h2>
-    <p class="mu" style="max-width:48ch;margin-bottom:24px">Awarded to Adekolme and carried from design through installation. The full story, with photography, is being prepared with client approval.</p>
+    <p class="mu" style="max-width:48ch;margin-bottom:24px">Awarded to Adekolme and carried from design through installation, with teams working at height on the rooftop tower. Watch the film, then see the build.</p>
     <a class="btn p" href="/projects/zenith">View the project <Arrow /></a></div>
-  <div class="ph tilt" data-r data-d="0.1"><div><b>Project photography</b>Zenith Bank headquarters, to be supplied</div></div>
+  <div data-r data-d="0.1">
+    <div class="film"><img src={zen.poster} alt="Aerial view of the Zenith Bank headquarters tower at dusk" width="854" height="480" loading="lazy" /><button class="fp" type="button" data-film={zen.film} aria-label="Play the Zenith Bank film"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></i><span>Watch the film</span></button></div>
+    <div class="thumbs">{zen.gallery.map((g: string[]) => <a href="/projects/zenith" aria-label={g[1]}><img src={g[0]} alt={g[1]} width="900" height="1200" loading="lazy" /></a>)}</div>
+  </div>
 </div></section>
 
 <section class="sec"><div class="w">
   <div class="head" data-r><div><span class="k">Yebotech smart locking</span><h2>Keys that remember everything.</h2></div><a class="more" href="/products">Full range <Arrow /></a></div>
-  <div class="strip">{products.filter((p) => ['key-gen2','pad-80','puck','sync-station','activation-plug','cyl-double','submariner','key-switch'].includes(p.id)).map((p, i) => <ProductCard p={p} d={i * 0.05} />)}</div>
+  <div class="strip">{products.filter((p) => ['key-gen2','pad-80','puck','sync-station','activation-plug','cyl-double','submariner','key-switch'].includes(String(p.id))).map((p, i) => <ProductCard p={p} d={i * 0.05} />)}</div>
 </div></section>
 
 <section class="sec alt"><div class="w">

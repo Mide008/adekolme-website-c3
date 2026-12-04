@@ -1,3 +1,5 @@
+﻿import fs from 'node:fs';
+import path from 'node:path';
 export const enc = (s: string) => [...s].map((c) => '&#' + c.charCodeAt(0) + ';').join('');
 
 export const site = {
@@ -25,7 +27,7 @@ export const hero = {
   eyebrow: 'Integrated technology solutions',
   lines: ['One team.', 'Every system.', 'No gaps.'],
   sub: 'Adekolme designs, installs and maintains the exterior, security and safety systems your building depends on, so nothing falls between contractors.',
-  proof: 'Zenith Bank project: designed and installed by Adekolme. Civic Tower: maintained by Adekolme.'
+  proof: 'Authorised representative of Yebotech Smart Living Solutions in Nigeria. Based in Ajah, Lagos.'
 };
 
 export const services = [
@@ -35,9 +37,9 @@ export const services = [
   { id: 'fire', n: '02', title: 'Fire detection and suppression', short: 'Detection, alarm and suppression that protect people first and property second.',
     body: 'Fire safety is installed as a system: detect early, alert clearly, suppress where required. We plan, install, test and maintain it so it works on the day it is needed.',
     items: ['Fire detection and alarm systems', 'Notification, call points and sounders', 'Fire suppression systems', 'Testing and commissioning', 'Scheduled maintenance'] },
-  { id: 'build', n: '03', title: 'Façade, cladding and branding', short: 'Tower cladding and corporate identity installed at height, built to last.',
-    body: 'Adekolme designs and installs exterior cladding and façade works, including tower top structures that carry a corporate identity, with trained teams working at height.',
-    items: ['Tower and crown cladding', 'Building envelope and façade', 'Corporate branding on structures', 'High rise installation', 'Work at height execution'] },
+  { id: 'build', n: '03', title: 'FaÃ§ade, cladding and branding', short: 'Tower cladding and corporate identity installed at height, built to last.',
+    body: 'Adekolme designs and installs exterior cladding and faÃ§ade works, including tower top structures that carry a corporate identity, with trained teams working at height.',
+    items: ['Tower and crown cladding', 'Building envelope and faÃ§ade', 'Corporate branding on structures', 'High rise installation', 'Work at height execution'] },
   { id: 'maintain', n: '04', title: 'Maintenance and technical support', short: 'The work that keeps every system performing after handover.',
     body: 'Installation is the beginning. We maintain what we build and support what we install, so buildings stay safe, secure and presentable.',
     items: ['Building and exterior maintenance', 'Inspection and servicing', 'Technical assistance', 'Upgrades and replacements', 'Lifecycle support'] }
@@ -53,10 +55,10 @@ export const steps = [
 
 export const sectors = [
   { id: 'telecoms', title: 'Telecoms', need: 'Remote sites and towers need access you can audit and structures that last.', give: ['Smart locking with audit trails', 'Offline key activation for site visits', 'Maintenance and technical support'] },
-  { id: 'banking', title: 'Banking and finance', need: 'Headquarters and branches need controlled access, fire safety and a façade that represents the brand.', give: ['Access control and key management', 'Fire detection and suppression', 'Façade, cladding and branding'] },
+  { id: 'banking', title: 'Banking and finance', need: 'Headquarters and branches need controlled access, fire safety and a faÃ§ade that represents the brand.', give: ['Access control and key management', 'Fire detection and suppression', 'FaÃ§ade, cladding and branding'] },
   { id: 'energy', title: 'Oil and gas', need: 'Demanding sites need controlled entry, early fire detection and dependable support.', give: ['Rugged smart padlocks and locks', 'Fire detection and suppression', 'Inspection and servicing'] },
   { id: 'facilities', title: 'Facility management', need: 'Managers need fewer contractors, clear records and systems that keep working.', give: ['Access control with audit trails', 'Fire systems and maintenance', 'Building and exterior maintenance'] },
-  { id: 'retail', title: 'Retail stores', need: 'Stores need secure storage, safe premises and a recognisable exterior.', give: ['Cabinet, drawer and cam locks', 'Fire detection and alarm', 'Branding and façade work'] },
+  { id: 'retail', title: 'Retail stores', need: 'Stores need secure storage, safe premises and a recognisable exterior.', give: ['Cabinet, drawer and cam locks', 'Fire detection and alarm', 'Branding and faÃ§ade work'] },
   { id: 'data-centres', title: 'Data centres', need: 'Server halls, cages and racks need strict, auditable access and fire protection that responds before equipment is lost.', give: ['Smart locks with audit trails for cages, racks and server rooms', 'Fire detection and suppression', 'Inspection, servicing and technical support'] },
   { id: 'logistics', title: 'Logistics', need: 'Fleets, depots and drop off points need key control without constant connectivity.', give: ['Offline key activation at drop offs', 'Smart padlocks for gates and containers', 'Patrol and checkpoint verification'] }
 ];
@@ -64,14 +66,16 @@ export const sectors = [
 export const projects = [
   { slug: 'zenith', title: 'Zenith Bank headquarters', service: 'Design and installation', place: 'Lagos', pillar: 'Build and brand',
     summary: 'A landmark exterior project for a leading Nigerian bank, awarded to Adekolme and carried from design through installation.',
-    facts: [['Client', 'Zenith Bank'], ['Location', 'Lagos, Nigeria'], ['Adekolme scope', 'Design and installation'], ['Delivery', 'Built from scratch']] },
+    facts: [['Client', 'Zenith Bank'], ['Location', 'Lagos, Nigeria'], ['Adekolme scope', 'Design and installation'], ['Delivery', 'Built from scratch']],
+    photo: '/x/zenith-aerial.webp', film: '/x/zenith-film.mp4', poster: '/x/zenith-poster.webp',
+    gallery: [['/x/zenith-build-1.webp', 'Cladding panels being fitted to the tower frame'], ['/x/zenith-build-2.webp', 'Panels going up on the rooftop structure'], ['/x/zenith-done.webp', 'The finished tower, branded for the bank']] },
   { slug: 'civic-tower', title: 'Civic Tower', service: 'Maintenance', place: 'Lagos', pillar: 'Maintain',
     summary: 'Ongoing maintenance of a corporate tower, keeping the building performing and presentable.',
     facts: [['Building', 'Civic Tower'], ['Location', 'Lagos, Nigeria'], ['Adekolme scope', 'Maintenance'], ['Relationship', 'Ongoing']] }
 ];
 
 export const faq = [
-  ['What does Adekolme do?', 'We design, install and maintain access control, fire safety, façade and cladding systems, and the technical support that keeps them working.'],
+  ['What does Adekolme do?', 'We design, install and maintain access control, fire safety, faÃ§ade and cladding systems, and the technical support that keeps them working.'],
   ['Who do you work with?', 'Banks, telecoms, oil and gas operators, data centres, facility managers, retail businesses and logistics companies.'],
   ['Do you only supply products?', 'No. We provide system design, supply, installation, commissioning, training and after sales support.'],
   ['Which Yebotech products can you supply?', 'Smart keys, locks, padlocks, cylinders, activation and checkpoint units, sync stations and apps. See the products page.'],
@@ -117,3 +121,9 @@ export const products = [
   ['setup-virtual', 'Virtual Setup', '', 'support', 'Remote setup assistance for security and access control systems when a site visit is not needed. Quoted on request.', ['Remote setup', 'Configuration help']],
   ['train-virtual', 'Virtual Training and Support', '', 'support', 'Remote troubleshooting, configuration and technical support for your team. Quoted on request.', ['Remote training', 'Troubleshooting']]
 ].map(([id, name, code, cat, desc, feats]) => ({ id, name, code, cat, desc, feats }));
+
+// Only show what has real photography. Add public/p/<id>.webp to bring a product back; add a photo to a project to publish it.
+const hasPhoto = (id: string) => fs.existsSync(path.join(process.cwd(), 'public', 'p', id + '.webp'));
+export const shown = products.filter((p) => hasPhoto(String(p.id)));
+export const shownCats = cats.filter((c) => c[0] === 'all' || shown.some((p) => p.cat === c[0]));
+export const shownProjects = projects.filter((p: any) => p.photo);

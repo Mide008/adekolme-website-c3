@@ -2,13 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import Arrow from '../../components/Arrow.astro';
-import { projects } from '../../data/site';
+import { shownProjects as projects } from '../../data/site';
 ---
-<Base title="Projects" description="Selected Adekolme projects: Zenith Bank headquarters and Civic Tower in Lagos.">
-<section class="ph-h"><div class="w"><span class="k">Projects</span><h1 data-r>Work that stands in plain sight.</h1><p data-r data-d="0.1">Each project is told with its scope and its result. Details are published with client approval.</p></div></section>
+<Base title="Projects" description="Selected Adekolme projects, starting with the Zenith Bank headquarters in Lagos.">
+<section class="ph-h"><div class="w"><span class="k">Projects</span><h1 data-r>Work that stands in plain sight.</h1><p data-r data-d="0.1">Real jobs, shown as they were built.</p></div></section>
 <section class="sec" style="padding-top:20px"><div class="w grid g2">{projects.map((p, i) => (
-  <a class="card tilt" href={'/projects/' + p.slug} data-r data-d={i * 0.1} style="padding:0;overflow:hidden"><div class="ph" style="border:0;border-radius:0"><div><b>Project photography</b>{p.title}, to be supplied</div></div>
+  <a class="card tilt" href={'/projects/' + p.slug} data-r data-d={i * 0.1} style="padding:0;overflow:hidden"><img class="pimg" src={p.photo} alt={p.title} width="1280" height="720" loading="lazy" />
   <div style="padding:28px"><span class="k">{p.service} · {p.place}</span><h3 style="margin:14px 0 10px;font-size:clamp(26px,3vw,36px)">{p.title}</h3><p class="mu" style="font-size:16px">{p.summary}</p><span class="more">Read the project <Arrow /></span></div></a>))}
-</div><p class="mu c" style="margin-top:40px">More projects are added as client approvals come in.</p></section>
+</div></section>
 <Cta title="Planning a project of your own?" />
 </Base>
