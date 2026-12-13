@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/internal.css';
+import ICta from '../components/ICta.astro';
 import { site } from '../data/site';
 ---
-<Base title="Privacy Notice" description="How Adekolme Nigeria Limited handles personal information on this website.">
+<Base title="Privacy Notice" description="How Adekolme Nigeria Limited handles personal information on this website." internal={true}>
 <section class="ph-h"><div class="w"><span class="k">Legal</span><h1>Privacy notice</h1><p>Last updated {site.updated}</p></div></section>
 <div class="w doc">
 <h2>The short version</h2><p>This website does not collect personal information. It has no forms, no accounts, no advertising trackers and no analytics cookies.</p>

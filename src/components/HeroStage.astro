@@ -1,0 +1,41 @@
+---
+import Arrow from './Arrow.astro';
+import { sectors } from '../data/site';
+const slides = [
+  { t: 'Access control', k: 'Smart locking', h: ['Know who', 'opened it.'], p: 'Smart keys and locks that log every use, so access is something you can prove, not something you hope for.', a: ['See the range', '/products'] },
+  { t: 'Façade and cladding', k: 'Work at height', h: ['Branded', 'at height.'], p: 'Tower cladding and corporate identity, installed by trained teams on the rooftop and built to last.', a: ['Watch the project', '/projects/zenith'] },
+  { t: 'Fire safety', k: 'Detection and suppression', h: ['Ready before', 'it is needed.'], p: 'Detection, alarm and suppression installed as one system, then tested and maintained on a schedule.', a: ['Fire safety services', '/services#fire'] },
+  { t: 'Sectors', k: 'Who we serve', h: ['Every sector.', 'One partner.'], p: 'Telecoms, banking, oil and gas, data centres and more. One team for access, fire safety and the building itself.', a: ['Explore sectors', '/sectors'] }
+];
+---
+<section class="hs" aria-label="What Adekolme does">
+<div class="w"><div class="hst" data-hs>
+  <h1 class="sr">Adekolme: access control, fire safety and façade systems for demanding sites in Nigeria</h1>
+
+  <div class="hs-media" aria-hidden="false">
+    <div class="hs-m m1 on"><div class="plate">
+      <i class="halo"></i><img class="pr2" src="/p/key-gen2.webp" alt="Adekolme Gen 2 smart key" width="201" height="395" />
+      <span class="tag">Gen 2 smart key, supplied and supported by Adekolme</span>
+    </div></div>
+    <div class="hs-m m2"><video muted playsinline preload="metadata" poster="/x/zenith-hero.webp" aria-hidden="true" tabindex="-1"><source src="/x/zenith-loop.mp4" type="video/mp4" /></video><span class="tag">Zenith Bank headquarters, Lagos</span></div>
+    <div class="hs-m m3"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><b></b></div></div>
+    <div class="hs-m m4"><ul class="hs-sec">{sectors.map((s) => <li><a href={'/sectors#' + s.id} tabindex="-1">{s.title}</a></li>)}</ul></div>
+  </div>
+
+  <div class="hs-copy">
+    {slides.map((s, i) => (
+      <div class={'hs-c' + (i === 0 ? ' on' : '')} inert={i !== 0}>
+        <span class="k">{s.k}</span>
+        <p class="hs-h" aria-hidden="false">{s.h.map((l, j) => <span class="l"><span style={`--i:${j}`}>{l}</span></span>)}</p>
+        <p class="hs-p">{s.p}</p>
+        <div class="hs-a"><a class="btn p" href={s.a[1]}>{s.a[0]} <Arrow /></a><button class="btn g" type="button" data-open="contact">Contact us</button></div>
+      </div>
+    ))}
+  </div>
+
+  <div class="hs-rail">
+    {slides.map((s, i) => <button type="button" class="hs-t" aria-pressed={i === 0}><i></i><small>0{i + 1}</small><span>{s.t}</span></button>)}
+    <button type="button" class="hs-pause" data-hs-pause aria-label="Pause slideshow" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" class="ip"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" class="ipl"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+  </div>
+</div></div>
+</section>

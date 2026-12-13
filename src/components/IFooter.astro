@@ -1,0 +1,18 @@
+---
+import { site, enc } from '../data/site';
+---
+<footer class="i-ft"><div class="w">
+  <div class="i-ftg">
+    <div class="i-ftb">
+      <a href="/" aria-label="Adekolme home"><img src="/logo.webp" alt="Adekolme" width="150" height="27" loading="lazy" /></a>
+      <p>Engineering, integrated technology and strategic business development across critical infrastructure, security, life safety and building systems.</p>
+      <a class="i-ftt" href={'tel:' + site.tel}>{site.phone}</a>
+      <a class="i-ftm" href={'mailto:' + site.emails[0]} set:html={enc(site.emails[0])} />
+      <address>HFP Eastline Complex, Lekki Epe Expressway, Ajah, Lagos</address>
+    </div>
+    <nav aria-label="Company"><p class="i-fh">Company</p><a href="/about">About</a><a href="/projects">Projects</a><a href="/contact">Contact</a></nav>
+    <nav aria-label="Capabilities"><p class="i-fh">Capabilities</p><a href="/services#protect">Access control</a><a href="/services#fire">Fire safety</a><a href="/services#build">Façade and cladding</a><a href="/services#maintain">Maintenance and support</a><a href="/services/cross-border-development">Cross-border consulting</a></nav>
+    <nav aria-label="Explore"><p class="i-fh">Explore</p><a href="/sectors">Sectors</a><a href="/products">Smart locking range</a></nav>
+  </div>
+  <div class="i-ftl"><span>© 2026 {site.name}</span><span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="#main" class="i-top">Back to top ↑</a></span></div>
+</div></footer>

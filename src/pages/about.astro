@@ -1,17 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cta from '../components/Cta.astro';
-import { steps } from '../data/site';
+import ICta from '../components/ICta.astro';
+import Timeline from '../components/Timeline.astro';
+import Arrow from '../components/Arrow.astro';
+import '../styles/internal.css';
+import { services, site } from '../data/site';
+import { consulting } from '../data/internal';
 const values = [['Integrity', 'Transparent dealings and accountability on every project.'], ['Technical relevance', 'Solutions that fit the real requirement, not the easiest sale.'], ['Reliability', 'Quality execution and dependable support after handover.'], ['Partnership', 'Working with clients, manufacturers and specialists as one team.']];
+const org = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Adekolme', url: site.url + '/about', about: { '@type': 'Organization', name: site.name } };
 ---
-<Base title="About" description="Adekolme Nigeria Limited is a Nigerian engineering and technology solutions company and the authorised representative of Yebotech in Nigeria.">
-<section class="ph-h"><div class="w"><span class="k">About</span><h1 data-r>We start with the operation, not the product.</h1><p data-r data-d="0.1">Adekolme Nigeria Limited is a Nigerian engineering and technology solutions company working across security, fire safety, façade and building maintenance.</p></div></section>
-<section class="sec" style="padding-top:20px"><div class="w grid g2" style="gap:clamp(24px,5vw,70px)">
-  <div data-r><span class="k">The company</span><h2 style="font-size:clamp(28px,3.8vw,48px);margin:14px 0 18px">Technology, infrastructure and the people who run them.</h2></div>
-  <div data-r data-d="0.1" class="mu"><p>We help organisations protect critical assets, improve operational efficiency and strengthen accountability. As the authorised representative of Yebotech Smart Living Solutions in Nigeria, we provide system design, supply, installation, commissioning, training and after sales support.</p><p style="margin-top:16px">Our delivery combines in house project management with specialist technical professionals, implementation partners and technology providers, assembled around each project's needs.</p></div>
+<Base title="About" description="Adekolme Nigeria Limited is a Nigerian engineering and technology solutions company and the authorised representative of Yebotech in Nigeria." internal={true} crumbs={[['About', '/about']]} extra={[org]}>
+<section class="i-hero"><div class="w"><span class="i-k">About</span><h1><span class="l"><span style="--i:0">We start with the operation,</span></span><span class="l"><span style="--i:1">not the product.</span></span></h1><p class="lead">Adekolme Nigeria Limited is a Nigerian engineering and technology solutions company working across security, fire safety, façade and building maintenance.</p></div></section>
+<section class="i-sec" style="padding-top:0"><div class="w"><div class="ab-g">
+  <div class="ab-a" data-r><span class="i-k">The company</span><h2>Technology with purpose. Infrastructure with assurance.</h2>
+    <p class="mu">We help organisations protect critical assets, improve operational efficiency and strengthen accountability. As the authorised representative of Yebotech Smart Living Solutions in Nigeria, we provide system design, supply, installation, commissioning, training and after sales support.</p>
+    <p class="mu">Our delivery combines in house project management with specialist technical professionals, implementation partners and technology providers, assembled around each project's needs.</p></div>
+  <figure class="ab-b" data-r data-d="0.1"><img src="/x/zenith-aerial.webp" alt="The Zenith Bank headquarters tower in Lagos, seen from above" width="1280" height="720" loading="lazy" /><figcaption>Zenith Bank headquarters, Lagos</figcaption></figure>
+</div>
+<ul class="ab-cap">{services.map((s) => <li data-r><a href={'/services#' + s.id}><b>{s.n}</b><span>{s.title}</span><Arrow /></a></li>)}</ul>
 </div></section>
-<section class="sec alt"><div class="w"><div class="c mx" data-r style="margin-bottom:50px"><span class="k">Our approach</span><h2 style="margin-top:14px">Five steps, every project.</h2></div><div class="steps">{steps.map((s, i) => <div data-r data-d={i * 0.07}><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</div></div></section>
-<section class="sec"><div class="w"><div class="c mx" data-r style="margin-bottom:50px"><span class="k">Values</span><h2 style="margin-top:14px">How we behave.</h2></div>
-<div class="grid g4">{values.map((v, i) => <div class="card tilt" data-r data-d={i * 0.08}><h3 style="margin:0 0 12px">{v[0]}</h3><p>{v[1]}</p></div>)}</div></div></section>
-<Cta title="Let's talk about your site." />
+<section class="i-sec i-light"><div class="w"><div data-r style="max-width:620px;margin-bottom:40px"><span class="i-k">How we work</span><h2 style="font-size:clamp(30px,4.4vw,56px);margin-top:16px">Five stages, every project.</h2></div><Timeline /></div></section>
+<section class="i-sec"><div class="w"><div data-r style="max-width:640px"><span class="i-k">Values</span><h2>The principles behind our work.</h2></div>
+  <ol class="ab-v">{values.map((v, i) => <li data-r><b>0{i + 1}</b><h3>{v[0]}</h3><p>{v[1]}</p></li>)}</ol></div></section>
+<section class="i-sec i-light"><div class="w i-split">
+  <div class="i-c5" data-r><span class="i-k">Our manufacturer relationship</span><h2>Authorised in Nigeria by Yebotech.</h2></div>
+  <div class="i-c7" data-r data-d="0.1"><p class="mu">Yebotech Smart Living Solutions designs and manufactures the smart locking range. Adekolme is its authorised distributor and representative in Nigeria, which means supply, installation, key management and support from one local team.</p><a class="more" href="/products">Explore the smart locking range <Arrow /></a></div>
+</div></section>
+<section class="i-sec"><div class="w i-split">
+  <div class="i-c5" data-r><span class="i-k">Beyond borders</span><h2>Helping international companies enter Nigeria.</h2></div>
+  <div class="i-c7" data-r data-d="0.1"><p class="mu">{consulting.intro}</p><a class="more" href={consulting.slug}>{consulting.title} <Arrow /></a></div>
+</div></section>
+<ICta title="Let's build something dependable." label="Start a conversation" />
+<script>import '../scripts/internal.js';</script>
 </Base>

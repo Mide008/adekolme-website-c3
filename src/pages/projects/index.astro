@@ -1,14 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Cta from '../../components/Cta.astro';
+import ICta from '../../components/ICta.astro';
 import Arrow from '../../components/Arrow.astro';
-import { shownProjects as projects } from '../../data/site';
+import '../../styles/internal.css';
+import { projects } from '../../data/site';
+const [feat, ...rest] = projects;
 ---
-<Base title="Projects" description="Selected Adekolme projects, starting with the Zenith Bank headquarters in Lagos.">
-<section class="ph-h"><div class="w"><span class="k">Projects</span><h1 data-r>Work that stands in plain sight.</h1><p data-r data-d="0.1">Real jobs, shown as they were built.</p></div></section>
-<section class="sec" style="padding-top:20px"><div class="w grid g2">{projects.map((p, i) => (
-  <a class="card tilt" href={'/projects/' + p.slug} data-r data-d={i * 0.1} style="padding:0;overflow:hidden"><img class="pimg" src={p.photo} alt={p.title} width="1280" height="720" loading="lazy" />
-  <div style="padding:28px"><span class="k">{p.service} · {p.place}</span><h3 style="margin:14px 0 10px;font-size:clamp(26px,3vw,36px)">{p.title}</h3><p class="mu" style="font-size:16px">{p.summary}</p><span class="more">Read the project <Arrow /></span></div></a>))}
+<Base title="Projects" description="Selected Adekolme projects: the Zenith Bank headquarters crown in Lagos and the ongoing maintenance of Civic Tower." internal={true} crumbs={[['Projects', '/projects']]}>
+<section class="i-hero"><div class="w"><span class="i-k">Projects</span><h1><span class="l"><span style="--i:0">Expertise,</span></span><span class="l"><span style="--i:1">put to work.</span></span></h1><p class="lead">Real jobs, shown as they were built and kept.</p></div></section>
+<section class="i-sec" style="padding-top:0"><div class="w">
+  <a class="pj-feat" href={'/projects/' + feat.slug} data-r><img src={feat.photo} alt={feat.title + ' seen from above'} width="1280" height="720" fetchpriority="high" />
+    <div class="pj-cap"><span class="i-k">Featured / {feat.service} / {feat.place}</span><h2>{feat.title}</h2><p>{feat.summary}</p><span class="more">Read the case study <Arrow /></span></div></a>
+  {rest.map((p) => (
+  <a class="pj-row" href={'/projects/' + p.slug} data-r>{p.photo && <img class="pj-th" src={p.photo} alt={p.alt} width="809" height="1080" loading="lazy" />}<div><span class="i-k">{p.service} / {p.place}</span><h3>{p.title}</h3><p>{p.summary}</p></div><span class="more">Read the project <Arrow /></span></a>))}
 </div></section>
-<Cta title="Planning a project of your own?" />
+<ICta title="Your next project starts here." label="Start a conversation" />
+<script>import '../../scripts/internal.js';</script>
 </Base>

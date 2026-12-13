@@ -3,11 +3,14 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
 import { site, nav, enc } from '../data/site';
-const { title, description, noindex = false } = Astro.props;
+import IFooter from '../components/IFooter.astro';
+const { title, description, noindex = false, internal = false, crumbs = [], extra = [] } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const full = title === site.short ? `${site.name} | Integrated Technology Solutions` : `${title} | ${site.short}`;
 const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, logo: site.url + '/logo.png', telephone: site.tel, email: site.emails[1],
   address: { '@type': 'PostalAddress', streetAddress: 'HFP Eastline Complex, Block D2, Office 371, Lekki Epe Expressway', addressLocality: 'Ajah, Lagos', addressCountry: 'NG' } };
+const bc = crumbs.length ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: site.url + (c[1] === '/' ? '' : c[1]) })) } : null;
+const graphs = [ld, ...(bc ? [bc] : []), ...extra];
 ---
 <!doctype html>
 <html lang="en">
@@ -23,11 +26,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: si
 <meta name="twitter:card" content="summary" /><meta name="theme-color" content="#E4600C" />
 <link rel="icon" href="/favicon.png" />
 <script is:inline src="/theme.js"></script>
-<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+{graphs.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
 </head>
-<body>
+<body class={internal ? 'int' : undefined}>
 <i id="bar"></i>
-<a class="btn p sm" href="#main" style="position:fixed;left:12px;top:-60px;z-index:99" onfocus="this.style.top='12px'" onblur="this.style.top='-60px'">Skip to content</a>
+<a class="btn p sm skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="w">
     <a class="logo" href="/" aria-label="Adekolme home"><img src="/logo.webp" alt="Adekolme" width="165" height="30" /></a>
@@ -45,11 +48,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: si
   </div>
 </header>
 <main id="main"><slot /></main>
-<footer class="ft"><div class="w">
+{internal ? <IFooter /> : (<footer class="ft"><div class="w">
   <a href="/"><img src="/logo.webp" alt="Adekolme" width="132" height="24" /></a>
   <nav aria-label="Footer"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
   <span>© 2026 {site.name}</span>
-</div></footer>
+</div></footer>)}
 
 <dialog id="contact" aria-label="Contact details"><div class="pn">
   <button class="ic x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>

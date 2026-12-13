@@ -1,0 +1,27 @@
+﻿---
+import Base from '../../layouts/Base.astro';
+import ICta from '../../components/ICta.astro';
+import Arrow from '../../components/Arrow.astro';
+import ProductCard2 from '../../components/ProductCard2.astro';
+import '../../styles/internal.css';
+import { shown, cats, site } from '../../data/site';
+export function getStaticPaths() { return shown.map((p) => ({ params: { id: p.id }, props: { p } })); }
+const { p } = Astro.props;
+const catl = (cats.find((c) => c[0] === p.cat) || [])[1] || '';
+const rel = [...shown.filter((x) => x.id !== p.id && x.cat === p.cat), ...shown.filter((x) => x.id !== p.id && x.cat !== p.cat)].slice(0, 4);
+const subj = encodeURIComponent('Enquiry: ' + p.name + (p.code ? ' (' + p.code + ')' : ''));
+const body = encodeURIComponent('Hello Adekolme,\n\nI would like to know about ' + p.name + (p.code ? ' (' + p.code + ')' : '') + '. Quantity: \nSite or sector: \n\nThank you.');
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.desc, sku: p.code || undefined, category: catl, image: site.url + '/p/' + p.id + '.webp', brand: { '@type': 'Brand', name: 'Yebotech' }, url: site.url + '/products/' + p.id };
+---
+<Base title={p.name} description={p.desc} internal={true} crumbs={[['Products', '/products'], [p.name, '/products/' + p.id]]} extra={[ld]}>
+<section class="pd"><div class="w pd-g">
+  <div class="pd-im" data-r><img src={'/p/' + p.id + '.webp'} alt={p.name} width="640" height="640" fetchpriority="high" /></div>
+  <div data-r data-d="0.1"><span class="i-k">{catl}{p.code ? ' / ' + p.code : ''}</span><h1>{p.name}</h1><p class="lead">{p.desc}</p>
+    <h2 class="pd-h">Specifications</h2><dl class="pd-s">{p.code && <div><dt>Product code</dt><dd>{p.code}</dd></div>}<div><dt>Category</dt><dd>{catl}</dd></div>{p.feats.map((f: string, i: number) => <div><dt>Feature {i + 1}</dt><dd>{f}</dd></div>)}<div><dt>Supplier</dt><dd>Adekolme Nigeria Limited</dd></div></dl>
+    <div class="pd-a"><a class="btn p mag" href={`mailto:${(site as Record<string, any>).sales ?? 'sales@adekolme.com'}?subject=${subj}&body=${body}`}>Enquire about this product</a><a class="btn g" href={'tel:' + site.tel}>Call {site.tel}</a></div>
+    <p class="mu" style="font-size:14px;margin-top:18px">Specifications are the manufacturer's. Availability and trading terms on request.</p></div>
+</div></section>
+<section class="i-sec i-light"><div class="w"><div data-r><span class="i-k">Related products</span><h2>Also in the range.</h2></div><div class="pk-g" style="margin-top:30px">{rel.map((x) => <ProductCard2 p={x} />)}</div><p style="margin-top:30px"><a class="more" href="/products"><Arrow /> All products</a></p></div></section>
+<ICta title="Find the right locking solution." label="Talk to a specialist" />
+<script>import '../../scripts/internal.js';</script>
+</Base>

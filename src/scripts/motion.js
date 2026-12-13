@@ -92,3 +92,29 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
   navigator.clipboard?.writeText(b.dataset.copy).then(() => { const t = b.textContent; b.textContent = 'Copied'; setTimeout(() => (b.textContent = t), 1400); });
 });
+
+/* Hero stage */
+(() => {
+  const st = $('[data-hs]'); if (!st) return;
+  const sl = $$('.hs-m', st), cp = $$('.hs-c', st), tb = $$('.hs-t', st), pb = $('[data-hs-pause]', st), list = $$('.hs-sec li', st), vid = $('.m2 video', st);
+  let cur = -1, lt;
+  const lit = (k) => list.forEach((l, j) => l.classList.toggle('hi', j === k));
+  function go(n) {
+    const i = (n + tb.length) % tb.length; if (i === cur) return; cur = i;
+    sl.forEach((e, j) => e.classList.toggle('on', j === i));
+    cp.forEach((e, j) => { e.classList.toggle('on', j === i); e.inert = j !== i; });
+    tb.forEach((e, j) => { e.setAttribute('aria-pressed', String(j === i)); if (j === i) { const b = e.querySelector('i'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; } });
+    if (vid) { if (i === 1) { try { vid.currentTime = 0; } catch (e) {} if (!rm) vid.play().catch(() => {}); } else vid.pause(); }
+    clearInterval(lt); lit(i === 3 ? 0 : -1);
+    if (i === 3 && !rm) { let k = 0; lt = setInterval(() => { k = (k + 1) % list.length; lit(k); }, 1100); }
+  }
+  tb.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  st.addEventListener('animationend', (e) => { if (e.animationName === 'hsfill') go(cur + 1); });
+  pb.addEventListener('click', () => { const p = st.classList.toggle('paused'); pb.setAttribute('aria-pressed', String(p)); pb.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow'); });
+  if (rm) { st.classList.add('static'); pb.hidden = true; }
+  else {
+    new IntersectionObserver(([e]) => st.classList.toggle('off', !e.isIntersecting), { threshold: 0.2 }).observe(st);
+    if (fine) st.addEventListener('pointermove', (e) => { const r = st.getBoundingClientRect(); st.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); st.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
+  }
+  go(0);
+})();

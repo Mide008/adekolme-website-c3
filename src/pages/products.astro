@@ -1,15 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProductCard from '../components/ProductCard.astro';
-import Cta from '../components/Cta.astro';
-import { shown as products, shownCats as cats } from '../data/site';
+import ProductCard2 from '../components/ProductCard2.astro';
+import ICta from '../components/ICta.astro';
+import Arrow from '../components/Arrow.astro';
+import '../styles/internal.css';
+import { shown as products, shownCats as cats, site } from '../data/site';
+const flag = products.find((p) => p.id === 'key-gen2');
+const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Smart locking range', itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site.url + '/products/' + p.id, name: p.name })) };
 ---
-<Base title="Products" description="Smart keys, camlocks, cylinders, padlocks, activation units, sync stations and apps, supplied, installed and supported by Adekolme in Nigeria.">
-<section class="ph-h"><div class="w"><span class="k">Smart locking range</span><h1 data-r>Smart locking, supplied and supported.</h1><p data-r data-d="0.1">Adekolme supplies, installs and supports the range as the authorised representative of Yebotech Smart Living Solutions in Nigeria. Tap any product for details.</p></div></section>
-<section class="sec" style="padding-top:20px"><div class="w">
+<Base title="Products" description="Smart keys, camlocks, cylinders, padlocks, activation units, sync stations and apps, supplied, installed and supported by Adekolme in Nigeria." internal={true} crumbs={[['Products', '/products']]} extra={[list]}>
+<section class="i-hero"><div class="w"><span class="i-k">Smart locking range</span><h1><span class="l"><span style="--i:0">Smart locking, supplied</span></span><span class="l"><span style="--i:1">and supported.</span></span></h1><p class="lead">Adekolme supplies, installs and supports the range as the authorised representative of Yebotech Smart Living Solutions in Nigeria.</p></div></section>
+{flag && <section class="i-sec i-dk pk-spot"><div class="w i-split">
+  <div class="i-c6" data-r><span class="i-k">Flagship</span><h2>Access, intelligently managed.</h2><p class="lead">{flag.desc}</p><ul class="ul">{flag.feats.map((x) => <li>{x}</li>)}</ul><a class="btn p mag" href={'/products/' + flag.id}>View specifications</a></div>
+  <div class="i-c6 pk-spim" data-r data-d="0.1"><img src={'/p/' + flag.id + '.webp'} alt={flag.name} width="480" height="480" /></div>
+</div></section>}
+<section class="i-sec" style="padding-top:clamp(40px,6vw,80px)"><div class="w">
+  <form class="pk-bar" data-psearch role="search"><label for="ps">Search the range</label><div><input id="ps" type="search" placeholder="Name, code or feature, for example NFC" autocomplete="off" /><button type="button" class="btn g sm" data-reset hidden>Reset</button></div><p class="mu" data-pcount aria-live="polite"></p></form>
   <div class="chips" role="group" aria-label="Filter products">{cats.map((c, i) => <button class="chip" data-f={c[0]} aria-pressed={i === 0}>{c[1]}</button>)}</div>
-  <div class="grid g4">{products.map((p, i) => <ProductCard p={p} d={(i % 4) * 0.06} />)}</div>
-  <p class="mu c" style="margin-top:40px;font-size:14px">Specifications are the manufacturer's. Lead times apply. Contact us for availability and trading terms.</p>
+  <div class="pk-g">{products.map((p) => <ProductCard2 p={p} />)}</div>
+  <div class="pk-empty" data-empty hidden><h3>No matching product.</h3><p class="mu">Try a code such as YK20 or a feature such as Bluetooth, or reset the filters. We can also source items outside this list.</p></div>
+  <p class="mu" style="margin-top:36px;font-size:14px">Specifications are the manufacturer's. Lead times apply. Contact us for availability and trading terms.</p>
 </div></section>
-<Cta title="Need help choosing?" />
+<section class="i-sec i-light"><div class="w i-split"><div class="i-c5" data-r><span class="i-k">The manufacturer</span><h2>Adekolme in Nigeria. Yebotech behind the hardware.</h2></div><div class="i-c7" data-r data-d="0.1"><p class="mu">Yebotech Smart Living Solutions designs and manufactures the smart locking range. Adekolme is its authorised distributor and representative in Nigeria, so supply, installation, key management and support all come from one local team.</p><a class="more" href="/contact">Ask about availability <Arrow /></a></div></div></section>
+<ICta title="Find the right locking solution." label="Talk to a specialist" />
+<script>import '../scripts/internal.js'; import '../scripts/search.js';</script>
 </Base>

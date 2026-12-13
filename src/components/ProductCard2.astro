@@ -1,0 +1,10 @@
+---
+import { cats } from '../data/site';
+const { p } = Astro.props;
+const catl = (cats.find((c) => c[0] === p.cat) || [])[1] || '';
+const hay = [p.name, p.code, catl, p.desc, ...(p.feats || [])].join(' ').toLowerCase();
+---
+<a class="pk" href={'/products/' + p.id} data-cat={p.cat} data-h={hay}>
+  <span class="pk-im"><img src={'/p/' + p.id + '.webp'} alt="" loading="lazy" width="320" height="320" /></span>
+  <span class="pk-tx"><small>{p.code}</small><em>{catl}</em><h3>{p.name}</h3><span class="pk-v">View specifications <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+</a>

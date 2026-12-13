@@ -69,7 +69,7 @@ export const projects = [
     facts: [['Client', 'Zenith Bank'], ['Location', 'Lagos, Nigeria'], ['Adekolme scope', 'Design and installation'], ['Delivery', 'Built from scratch']],
     photo: '/x/zenith-aerial.webp', film: '/x/zenith-film.mp4', poster: '/x/zenith-poster.webp',
     gallery: [['/x/zenith-build-1.webp', 'Cladding panels being fitted to the tower frame'], ['/x/zenith-build-2.webp', 'Panels going up on the rooftop structure'], ['/x/zenith-done.webp', 'The finished tower, branded for the bank']] },
-  { slug: 'civic-tower', title: 'Civic Tower', service: 'Maintenance', place: 'Lagos', pillar: 'Maintain',
+  { slug: 'civic-tower', title: 'Civic Tower', service: 'Maintenance', place: 'Lagos', pillar: 'Maintain', photo: '/x/civic-night.webp', alt: 'Civic Tower in Lagos lit green at night',
     summary: 'Ongoing maintenance of a corporate tower, keeping the building performing and presentable.',
     facts: [['Building', 'Civic Tower'], ['Location', 'Lagos, Nigeria'], ['Adekolme scope', 'Maintenance'], ['Relationship', 'Ongoing']] }
 ];
@@ -120,10 +120,10 @@ export const products = [
   ['setup-site', 'On site Setup and Training', '', 'support', 'Our team sets up your system at your site and trains your people to run it. Quoted on request.', ['On site setup', 'User training']],
   ['setup-virtual', 'Virtual Setup', '', 'support', 'Remote setup assistance for security and access control systems when a site visit is not needed. Quoted on request.', ['Remote setup', 'Configuration help']],
   ['train-virtual', 'Virtual Training and Support', '', 'support', 'Remote troubleshooting, configuration and technical support for your team. Quoted on request.', ['Remote training', 'Troubleshooting']]
-].map(([id, name, code, cat, desc, feats]) => ({ id, name, code, cat, desc, feats }));
+].map((row: (string | string[])[]) => ({ id: String(row[0] ?? ""), name: String(row[1] ?? ""), code: String(row[2] ?? ""), cat: String(row[3] ?? ""), desc: String(row[4] ?? ""), feats: Array.isArray(row[5]) ? row[5] : [] }));
 
 // Only show what has real photography. Add public/p/<id>.webp to bring a product back; add a photo to a project to publish it.
 const hasPhoto = (id: string) => fs.existsSync(path.join(process.cwd(), 'public', 'p', id + '.webp'));
-export const shown = products.filter((p) => hasPhoto(String(p.id)));
+export const shown = products.filter((p) => hasPhoto(p.id));
 export const shownCats = cats.filter((c) => c[0] === 'all' || shown.some((p) => p.cat === c[0]));
-export const shownProjects = projects.filter((p: any) => p.photo);
+export const shownProjects = projects;

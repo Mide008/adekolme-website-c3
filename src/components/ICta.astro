@@ -1,0 +1,12 @@
+---
+import { site, enc } from '../data/site';
+const { title = 'Your next project starts with a conversation.', label = 'Discuss your requirements', note = 'We reply on business days.' } = Astro.props;
+---
+<section class="i-cta"><div class="w i-ctag">
+  <div data-r><span class="i-k">Talk to us</span><h2>{title}</h2></div>
+  <div class="i-ctar" data-r data-d="0.1">
+    <button class="btn p mag" data-open="contact">{label}</button>
+    <p><a href={'tel:' + site.tel}>{site.phone}</a><span aria-hidden="true"> / </span><a href={'mailto:' + site.emails[0]} set:html={enc(site.emails[0])} /></p>
+    <small>{site.hours}. {note}</small>
+  </div>
+</div></section>

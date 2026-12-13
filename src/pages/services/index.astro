@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import ICta from '../../components/ICta.astro';
+import Arrow from '../../components/Arrow.astro';
+import Timeline from '../../components/Timeline.astro';
+import '../../styles/internal.css';
+import { services, site } from '../../data/site';
+import { flow, maintCycle, consulting } from '../../data/internal';
+const [s1, s2, s3, s4] = services;
+const svc = services.map((s) => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.short, provider: { '@type': 'Organization', name: site.name, url: site.url }, areaServed: 'NG', url: site.url + '/services#' + s.id }));
+---
+<Base title="Services" description="Access control, fire detection and suppression, façade and cladding, and maintenance. Adekolme designs, installs and supports the systems buildings depend on." internal={true} crumbs={[['Services', '/services']]} extra={svc}>
+<section class="i-hero"><div class="w">
+  <span class="i-k">Services</span>
+  <h1><span class="l"><span style="--i:0">Four disciplines.</span></span><span class="l"><span style="--i:1">One integrated approach.</span></span></h1>
+  <p class="lead">From intelligent access control and fire safety to building infrastructure and ongoing technical support, we deliver solutions designed around the environments they serve.</p>
+  <nav class="i-aps" aria-label="Service areas" data-spy>
+    <a class="i-ap" href="#protect"><span class="n">01</span><span class="m mx"><img src="/p/key-gen2.webp" alt="" width="201" height="395" /></span><strong>Security</strong><small>Access control and smart security</small></a>
+    <a class="i-ap" href="#fire"><span class="n">02</span><span class="m cv"><img src="/x/svc-fire.webp" alt="" width="1200" height="800" loading="lazy" /></span><strong>Life safety</strong><small>Fire detection and suppression</small></a>
+    <a class="i-ap" href="#build"><span class="n">03</span><span class="m cv"><img src="/x/zenith-build-1.webp" alt="" width="900" height="1200" loading="lazy" /></span><strong>Infrastructure</strong><small>Façade, cladding and branding</small></a>
+    <a class="i-ap" href="#maintain"><span class="n">04</span><span class="m cv"><img src="/x/svc-maintain.webp" alt="" width="1000" height="1333" loading="lazy" /></span><strong>Lifecycle support</strong><small>Maintenance and technical support</small></a>
+  </nav>
+</div></section>
+
+<section class="i-sec i-sv" id="protect"><div class="w i-split">
+  <div class="i-c5" data-r><span class="i-k">{s1.n} / Access control and smart security</span><h2>Intelligent access. Greater accountability.</h2><p class="mu">{s1.body}</p>
+    <ul class="ul">{s1.items.map((x) => <li>{x}</li>)}</ul><a class="more" href="/products">See the smart locking range <Arrow /></a></div>
+  <div class="i-c7" data-r data-d="0.1">
+    <ol class="i-flow" aria-label="Conceptual access workflow">{flow.map((f, i) => <li style={`--i:${i}`}><b>{i + 1}</b><strong>{f[0]}</strong><span>{f[1]}</span></li>)}</ol>
+    <p class="i-note">Conceptual workflow. Exact behaviour follows the manufacturer's documentation.</p>
+    <div class="i-trio"><figure><img src="/p/key-gen2.webp" alt="Gen 2 smart key" width="201" height="395" loading="lazy" /><figcaption>Smart key</figcaption></figure><figure><img src="/p/pad-80.webp" alt="Smart padlock" width="262" height="389" loading="lazy" /><figcaption>Padlock</figcaption></figure><figure><img src="/p/cyl-double.webp" alt="Electronic cylinder" width="403" height="295" loading="lazy" /><figcaption>Cylinder</figcaption></figure></div>
+  </div>
+</div></section>
+
+<section class="i-sec i-dk i-sv" id="fire"><div class="w i-split">
+  <div class="i-c5" data-r><span class="i-k">{s2.n} / Fire detection and suppression</span><h2>Protection begins with preparedness.</h2><p>{s2.body}</p><ul class="ul">{s2.items.map((x) => <li>{x}</li>)}</ul></div>
+  <div class="i-c7 i-fire" data-r data-d="0.1">
+    <svg viewBox="0 0 640 360" role="img" aria-label="Illustrative diagram of a building fire system: detectors, control panel, sounder and suppression connected by signal lines">
+      <rect x="90" y="30" width="360" height="270" rx="4" class="fx-bd"/><path d="M90 120h360M90 210h360" class="fx-bd"/>
+      <path d="M180 66L236 104M236 66V104M300 66v38M370 66L330 104M180 156l56 38M370 156l-70 38M236 246l60 0M330 246h60" class="fx-ln" opacity="0"/>
+      <g class="fx-sig"><path d="M150 300V250M150 250H230M150 250V150M150 150H210M150 150V60M150 60H210"/><path d="M150 250H400M400 250V230M150 150H400M400 150V132"/></g>
+      <rect x="120" y="262" width="62" height="32" rx="3" class="fx-pn"/><text x="151" y="282" text-anchor="middle" class="fx-t1">Panel</text>
+      <g class="fx-dv"><circle cx="210" cy="60" r="7"/><circle cx="210" cy="150" r="7"/><circle cx="230" cy="250" r="7"/><circle class="fx-pu" cx="210" cy="60" r="7"/><circle class="fx-pu" cx="210" cy="150" r="7"/><circle class="fx-pu fx-d2" cx="230" cy="250" r="7"/></g>
+      <path d="M400 128l20 -14v28z" class="fx-sd"/><path d="M400 226l16 -10v20z" class="fx-sd"/>
+      <g class="fx-nz"><path d="M330 36v18M322 54h16"/><path d="M330 126v18M322 144h16"/><path d="M330 216v18M322 234h16"/></g>
+      <g class="fx-lb"><text x="470" y="64" style="--i:0">1 Detect</text><text x="470" y="134" style="--i:1">2 Notify</text><text x="470" y="204" style="--i:2">3 Suppress</text><text x="470" y="274" style="--i:3">4 Test and maintain</text></g>
+    </svg>
+    <p class="i-note">Illustrative diagram, not an installation drawing.</p>
+  </div>
+</div></section>
+
+<section class="i-sec i-sv i-bld" id="build"><div class="w">
+  <div class="i-bh" data-r><div><span class="i-k">{s3.n} / Façade, cladding and branding</span><h2>Engineering the exterior.</h2></div><p class="mu">{s3.body}</p></div>
+  <div class="i-asmw" data-asm data-r data-d="0.05"><div class="i-asm" aria-hidden="true"></div>
+    <div class="i-asmc"><button class="btn g sm" type="button" data-asm-btn aria-pressed="false">Explode view</button><span class="i-note">Conceptual assembly: frame, panels and branding.</span></div></div>
+  <div class="i-seq" data-r>
+    <figure><img src="/x/zenith-build-1.webp" alt="Cladding panels being fitted to the tower frame" width="900" height="1200" loading="lazy" /><figcaption>01 Frame and panels</figcaption></figure>
+    <figure><img src="/x/zenith-build-2.webp" alt="Panels going up on the rooftop structure" width="900" height="1200" loading="lazy" /><figcaption>02 Work at height</figcaption></figure>
+    <figure><img src="/x/zenith-done.webp" alt="The finished Zenith Bank tower with its branded crown" width="900" height="1200" loading="lazy" /><figcaption>03 Branded and complete</figcaption></figure>
+  </div>
+  <div class="i-bf" data-r><ul class="ul">{s3.items.map((x) => <li>{x}</li>)}</ul><a class="more" href="/projects/zenith">See the Zenith Bank headquarters <Arrow /></a></div>
+</div></section>
+
+<section class="i-sec i-sv i-light" id="maintain"><div class="w i-split">
+  <div class="i-c6" data-r><span class="i-k">{s4.n} / Maintenance and technical support</span><h2>Built to perform. Supported to last.</h2><p class="mu">{s4.body}</p><ul class="ul">{s4.items.map((x) => <li>{x}</li>)}</ul></div>
+  <div class="i-c6" data-r data-d="0.1">
+    <div class="i-cyc"><svg viewBox="-70 0 500 360" role="img" aria-label="Maintenance cycle: inspect, service, verify, maintain"><circle cx="180" cy="180" r="120" class="cy-ring"/><circle cx="180" cy="180" r="120" class="cy-arc"/>
+      {maintCycle.map((m, i) => { const a = (i * 90 - 90) * Math.PI / 180; const x = 180 + 120 * Math.cos(a), y = 180 + 120 * Math.sin(a); return <g class="cy-nd" style={`--i:${i}`}><circle cx={x} cy={y} r="16"/><text x={x} y={y + 4} text-anchor="middle" class="cy-num">{i + 1}</text><text x={180 + 152 * Math.cos(a)} y={180 + 152 * Math.sin(a) + 5} text-anchor={i === 1 ? 'start' : i === 3 ? 'end' : 'middle'} class="cy-lab">{m}</text></g>; })}
+    </svg></div>
+    <p class="i-note">Inspect, service, verify, maintain. A continuous cycle after handover.</p>
+  </div>
+</div></section>
+
+<section class="i-sec i-dk i-adv"><div class="w i-advg">
+  <div data-r><span class="i-k">Strategic advisory</span><h2>{consulting.title}</h2><p>{consulting.intro} {consulting.descriptor}.</p></div>
+  <div data-r data-d="0.1"><a class="btn p mag" href={consulting.slug}>Explore partnership opportunities</a></div>
+</div></section>
+
+<section class="i-sec"><div class="w"><div data-r style="max-width:620px;margin-bottom:40px"><span class="i-k">Delivery approach</span><h2 style="font-size:clamp(30px,4.4vw,56px);margin-top:16px">Start with the requirement.</h2></div><Timeline /></div></section>
+<ICta title="Tell us what your operation needs." label="Discuss your requirements" />
+<script>import '../../scripts/internal.js'; import '../../scripts/assembly.js';</script>
+</Base>

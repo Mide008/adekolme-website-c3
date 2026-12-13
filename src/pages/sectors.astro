@@ -1,13 +1,35 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
-import Cta from '../components/Cta.astro';
+import ICta from '../components/ICta.astro';
+import ConsultSection from '../components/ConsultSection.astro';
 import Arrow from '../components/Arrow.astro';
+import '../styles/internal.css';
 import { sectors } from '../data/site';
+import { sectorMeta } from '../data/internal';
+// Ground-plane positions (px) for the seven environments in the isometric scene
+const pos: Record<string, number[]> = { telecoms: [70, 70], banking: [300, 60], energy: [530, 90], facilities: [110, 270], retail: [320, 250], 'data-centres': [530, 290], logistics: [320, 420] };
+const order = ['telecoms', 'banking', 'energy', 'facilities', 'retail', 'data-centres', 'logistics'];
+const path = order.map((k, i) => (i ? 'L' : 'M') + pos[k][0] + ' ' + pos[k][1]).join(' ');
+const hub = [320, 245];
 ---
-<Base title="Sectors" description="Adekolme serves telecoms, banking, oil and gas, data centres, facility management, retail and logistics with access control, fire safety, façade and maintenance.">
-<section class="ph-h"><div class="w"><span class="k">Sectors</span><h1 data-r>Where reliability is not optional.</h1><p data-r data-d="0.1">Seven sectors, one approach: understand the operation first, then fit the right systems around it.</p></div></section>
-<section class="sec" style="padding-top:20px"><div class="w grid g2">{sectors.map((s, i) => (
-  <article class="sect tilt" id={s.id} data-r data-d={(i % 2) * 0.1} style={'padding:34px' + (i === sectors.length - 1 && sectors.length % 2 ? ';grid-column:1/-1' : '')}><h3 style="font-size:clamp(26px,3vw,38px)">{s.title}</h3><p style="font-size:17px">{s.need}</p><ul class="ul" style="margin-top:18px">{s.give.map((g) => <li>{g}</li>)}</ul><a class="more" href="/services">Our services <Arrow /></a></article>))}
+<Base title="Sectors" description="Adekolme serves telecoms, banking, oil and gas, data centres, facility management, retail and logistics with access control, fire safety, faÃ§ade and maintenance." internal={true} crumbs={[['Sectors', '/sectors']]}>
+<section class="i-hero"><div class="w"><span class="i-k">Sectors</span><h1><span class="l"><span style="--i:0">Where reliability</span></span><span class="l"><span style="--i:1">is not optional.</span></span></h1><p class="lead">Seven sectors, one approach: understand the operation first, then fit the right systems around it.</p></div></section>
+<section class="i-sec i-dk" data-eco><div class="w">
+  <div class="eco-g">
+    <div class="eco-sel" role="group" aria-label="Choose a sector"><ol>{sectors.map((s, i) => <li><button type="button" data-s={s.id} aria-pressed="false"><b>0{i + 1}</b><span>{s.title}</span></button></li>)}</ol></div>
+    <div class="eco-stage"><div class="eco-vp" aria-hidden="true"><div class="eco-cam"><div class="eco-plane">
+      <svg class="eco-ln" viewBox="0 0 640 480" width="640" height="480"><path class="eco-p" d={path} /><g class="eco-h">{order.map((k) => <path d={'M' + hub[0] + ' ' + hub[1] + ' L' + pos[k][0] + ' ' + pos[k][1]} />)}</g></svg>
+      {sectors.map((s, i) => <div class="eco-n" data-n={s.id} data-x={pos[s.id][0] - 320} data-y={pos[s.id][1] - 240} style={`left:${pos[s.id][0]}px;top:${pos[s.id][1]}px`}><span class="eco-t">0{i + 1}<em> {s.title}</em></span></div>)}
+    </div></div></div>
+    <div class="eco-info">{sectors.map((s) => <div data-sp={s.id} hidden><span class="i-k">{sectorMeta[s.id].env}</span><h2>{s.title}</h2><p>{s.need}</p><ul class="eco-l">{sectorMeta[s.id].links.map((l) => <li><a href={l[1]}>{l[0]} <Arrow /></a></li>)}</ul></div>)}</div>
+    <p class="i-note">Illustrative environments, not project sites.</p></div>
+  </div>
 </div></section>
-<Cta title="Which sector are you in?" />
+<section class="i-sec"><div class="w"><div data-r style="max-width:640px"><span class="i-k">Directory</span><h2>What each sector gets from us.</h2></div>
+  <ol class="eco-dir">{sectors.map((s, i) => (
+  <li id={s.id} data-r><b>0{i + 1}</b><div><h3>{s.title}</h3><p>{s.need}</p></div><ul class="ul">{s.give.map((g) => <li>{g}</li>)}</ul><div class="eco-dl">{sectorMeta[s.id].links.map((l) => <a href={l[1]}>{l[0]}</a>)}</div></li>))}</ol>
+</div></section>
+<ConsultSection />
+<ICta title="Which sector are you in?" label="Talk to us about your sector" />
+<script>import '../scripts/internal.js'; import '../scripts/ecosystem.js'; import '../scripts/globe.js';</script>
 </Base>

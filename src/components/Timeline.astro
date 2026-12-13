@@ -1,0 +1,24 @@
+---
+import { steps } from '../data/site';
+import { outcomes } from '../data/internal';
+const ico = [
+ '<circle cx="24" cy="24" r="9"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6"/>',
+ '<path d="M8 38V16l16-8 16 8v22"/><path d="M8 24h32M8 31h32"/>',
+ '<rect x="8" y="14" width="32" height="20" rx="3"/><path d="M16 22h10M16 28h16"/>',
+ '<path d="M10 36l10-10 6 6 12-14"/><path d="M30 18h8v8"/>',
+ '<path d="M38 24a14 14 0 11-4-10"/><path d="M36 8v8h-8"/>'
+];
+---
+<div class="i-tlw" data-tl>
+  <div class="i-tlb" role="tablist" aria-label="Delivery stages"><i class="i-tlf"></i>
+    {steps.map((s, i) => <button type="button" role="tab" id={'tlt' + i} aria-controls={'tlp' + i} aria-selected={i === 0} tabindex={i === 0 ? 0 : -1}><small>0{i + 1}</small><span>{s[0]}</span></button>)}
+  </div>
+  <div class="i-tlps">
+    {steps.map((s, i) => (
+      <article class="i-tlp" id={'tlp' + i} role="tabpanel" aria-labelledby={'tlt' + i} hidden={i !== 0}>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ico[i]} />
+        <div><h3>{s[0]}: {outcomes[s[0]][0].toLowerCase()}</h3><p>{s[1]}</p><p class="i-out"><b>Outcome</b> {outcomes[s[0]][1]}</p></div>
+      </article>
+    ))}
+  </div>
+</div>

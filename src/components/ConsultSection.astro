@@ -1,0 +1,19 @@
+---
+import Arrow from './Arrow.astro';
+import Globe from './Globe.astro';
+import { consulting as c } from '../data/internal';
+const { full = false } = Astro.props;
+---
+<section class="i-sec i-dk i-cs" id="cross-border"><div class="w">
+  <div class="i-csg">
+    <div data-r>
+      <span class="i-k">Beyond borders / Strategic development</span>
+      <h2>International ambition. Local intelligence.</h2>
+      <p class="lead">{c.intro}</p>
+      
+      <div class="i-csa"><a class="btn p mag" href={full ? '#partner' : c.slug}>{full ? 'Explore partnership opportunities' : 'See how it works'}</a>{!full && <a class="more" href={c.slug}>Cross-Border Development Consulting <Arrow /></a>}</div>
+    </div>
+    <div data-r data-d="0.1"><Globe /><p class="i-note">Regions shown for orientation. They are not offices, clients or completed deals.</p></div>
+  </div>
+  <ol class="i-pill">{c.pillars.map((p) => <li data-r><span>{p[0]}</span><strong>{p[1]}</strong><small>{p[2]}</small></li>)}</ol>
+</div></section>

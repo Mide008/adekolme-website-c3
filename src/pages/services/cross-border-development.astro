@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ICta from '../../components/ICta.astro';
+import ConsultSection from '../../components/ConsultSection.astro';
+import '../../styles/internal.css';
+import { consulting as c } from '../../data/internal';
+import { site } from '../../data/site';
+const svc = { '@context': 'https://schema.org', '@type': 'Service', name: c.title, serviceType: 'Market entry and strategic business development consulting', description: c.intro + ' ' + c.body, provider: { '@type': 'Organization', name: site.name, url: site.url }, url: site.url + c.slug };
+---
+<Base title={c.title} description="Cross-border development consulting for European and South African enterprises entering Nigeria: market entry, strategic partnerships, business localisation and ecosystem development." internal={true} crumbs={[['Services', '/services'], [c.title, c.slug]]} extra={[svc]}>
+<section class="i-hero"><div class="w">
+  <span class="i-k">{c.descriptor}</span>
+  <h1><span class="l"><span style="--i:0">Turning Nigerian market</span></span><span class="l"><span style="--i:1">potential into commercial reality.</span></span></h1>
+  <p class="lead">{c.body}</p>
+</div></section>
+<ConsultSection full={true} />
+<section class="i-sec" id="partner"><div class="w i-split">
+  <div class="i-c5" data-r><span class="i-k">Areas of expertise</span><h2>What we support.</h2><p class="mu">{c.bridge}</p></div>
+  <div class="i-c7" data-r data-d="0.1"><ul class="i-areas">{c.areas.map((a) => <li>{a}</li>)}</ul></div>
+</div></section>
+<section class="i-sec i-light"><div class="w"><div data-r style="max-width:620px"><span class="i-k">How we typically work</span><h2>Five stages, from first conversation to lasting relationships.</h2></div>
+  <ol class="i-fw">{c.stages.map((s, i) => <li data-r data-d={i * 0.07}><b>0{i + 1}</b><h3>{s[0]}</h3><p>{s[1]}</p></li>)}</ol>
+  <p class="i-legal" data-r>{c.disclaimer}</p></div></section>
+<ICta title={c.closing} label="Explore partnership opportunities" note="Tell us about your market entry or partnership plans." />
+<script>import '../../scripts/internal.js'; import '../../scripts/globe.js';</script>
+</Base>

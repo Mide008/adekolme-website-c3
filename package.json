@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "fetch:images": "node scripts/fetch-yebotech-images.mjs"
+    "fetch:images": "node scripts/fetch-yebotech-images.mjs",
+    "build:geo": "node scripts/build-geo.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -17,6 +18,8 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.12",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

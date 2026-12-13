@@ -1,0 +1,25 @@
+---
+// Homepage hero: interactive 3D tower. Classes are prefixed hb- and isolated in hero-b2.css.
+import '../styles/hero-b2.css';
+---
+<section class="hb-hero hb hb-m-access" id="hb-hero" aria-label="What Adekolme does">
+ <div class="hb-cp">
+  <span class="hb-k">Integrated technology solutions</span>
+  <h1 id="hb-h1" aria-live="off"><span class="hb-l"><span>Every door.</span></span><span class="hb-l"><span>Every key.</span></span><span class="hb-l"><span>Accounted for.</span></span></h1>
+  <p class="hb-sub" id="hb-sub">Smart keys and locks that log every opening, with rights you can change from one place.</p>
+  <div class="hb-act"><a class="hb-btn hb-p" href="/services">Our services &rarr;</a><button class="hb-btn hb-g" type="button" data-open="contact">Contact us</button></div>
+ </div>
+ <div class="hb-stage" id="hb-stage" aria-hidden="true"><div class="hb-scene" id="hb-scene"><div class="hb-tw" id="hb-tw"></div></div></div>
+ <div class="hb-tools"><span class="hb-hint">Drag to rotate. Click a floor.</span><button class="hb-exb" id="hb-exb" type="button" aria-pressed="false">Explode view</button></div>
+ <nav class="hb-fdots" id="hb-fdots" aria-label="Explore the building by floor"></nav>
+ <aside class="hb-card" id="hb-card" aria-live="polite"><button class="hb-x" id="hb-cx" type="button" aria-label="Close">&times;</button><small id="hb-cn"></small><h3 id="hb-ct"></h3><p id="hb-cp"></p><div class="hb-cr"><button class="hb-cb" id="hb-cprev" type="button" aria-label="Previous floor">&larr;</button><button class="hb-cb" id="hb-cnext" type="button" aria-label="Next floor">&rarr;</button><a class="hb-btn hb-p hb-s" href="/services">Our services</a></div></aside>
+ <span class="hb-tag">Illustrative 3D model</span>
+ <div class="hb-rail" id="hb-rail">
+  <button class="hb-t" type="button" aria-pressed="true"><i></i><small>01</small>Access control</button>
+  <button class="hb-t" type="button" aria-pressed="false"><i></i><small>02</small>Fire safety</button>
+  <button class="hb-t" type="button" aria-pressed="false"><i></i><small>03</small>Façade and cladding</button>
+  <button class="hb-t" type="button" aria-pressed="false"><i></i><small>04</small>Maintenance</button>
+  <button class="hb-pz" id="hb-pz" type="button" aria-label="Pause" aria-pressed="false"><svg class="hb-pa" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="hb-pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+ </div>
+</section>
+<script>import '../scripts/hero-b2.js';</script>
